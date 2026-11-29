@@ -62,6 +62,7 @@ Given que existen 50 transacciones de "Café" en las últimas 24 horas
 When realizo GET /api/v1/precios/promedio?producto=Café
 Then el sistema calcula la media aritmética por kilogramo y retorna el promedio en COP y el número de transacciones consideradas
 ```
+> **Nota de contrato:** El valor `50` en el escenario es un ejemplo ilustrativo; el endpoint calcula la media aritmética por kilogramo siempre que exista al menos una transacción (`cantidad >= 1`) en las últimas 24 horas (y responde `404` si no hay transacciones recientes). La entidad `Precio` almacena precio unitario por kilogramo sin cantidad, por lo que no se pondera por volumen.
 ### HU-04: Filtro de Categorías y Municipios
 **Historia:** Como Comprador, quiero filtrar las cosechas por municipio (Dagua, Palmira, Buga) y categoría, para encontrar productos locales de mi interés rápidamente.
 **Priorización:** Must Have — **Estimación:** 2 SP
