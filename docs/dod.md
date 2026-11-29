@@ -88,12 +88,12 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
 
 El equipo de desarrollo ratifica su compromiso con este contrato de calidad técnica, el cual ha guiado la evolución del producto desde el Sprint 0 hasta el cierre del Sprint 3 y la entrega final del Tercer Corte:
 
-| Rol | Nombre Completo | Cédula de Ciudadanía | Usuario GitHub | Firma de Compromiso |
-|---|---|---|---|:---:|
-| **Scrum Master** | Dilan Stiven Castillo Valencia | CC 1089002055 | `@DilanStiven` | *Aprobado y Ratificado* |
-| **Developer** | Kevin Estiven Lucumi Polo | CC 1030534697 | `@Steven-L777` | *Aprobado y Ratificado* |
-| **Developer** | Carlos Andres Rosales Lara | CC 1030020342 | `@adnoireph` | *Aprobado y Ratificado* |
-| **Developer** | Santiago Edilmo Hurtado Cuenu | CC 1089001065 | `@santiageao` | *Aprobado y Ratificado* |
+| Rol | Nombre Completo | Usuario GitHub | Firma de Compromiso |
+|---|---|---|:---:|
+| **Scrum Master** | Dilan Stiven Castillo Valencia | `@DilanStiven` | *Aprobado y Ratificado* |
+| **Developer** | Kevin Estiven Lucumi Polo | `@Steven-L777` | *Aprobado y Ratificado* |
+| **Developer** | Carlos Andres Rosales Lara | `@adnoireph` | *Aprobado y Ratificado* |
+| **Developer** | Santiago Edilmo Hurtado Cuenu | `@santiageao` | *Aprobado y Ratificado* |
 
 **Fecha de Actualización y Cierre de Contrato:** 19 de Noviembre de 2026  
 **Aprobación del Product Owner:** Paola Andrea Bedoya Toro (Docente Titular)

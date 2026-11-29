@@ -2,14 +2,13 @@ package com.agrovalle.agrovalle_connect;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.junit.jupiter.api.Disabled;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-@Disabled("Requiere PostgreSQL local para levantar el contexto completo")
+@ActiveProfiles("test")
 class AgrovalleConnectApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void contextLoads() {
+    }
 }

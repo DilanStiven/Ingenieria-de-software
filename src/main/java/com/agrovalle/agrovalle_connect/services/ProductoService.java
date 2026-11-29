@@ -126,6 +126,22 @@ public class ProductoService {
     }
 
     /**
+     * Filtra el catálogo de productos y los mapea a DTO para la capa REST (HU-04).
+     *
+     * @param municipio municipio de origen, opcional
+     * @param categoria categoría del producto, opcional
+     * @param estado    estado del producto, opcional
+     * @return lista de DTOs de productos que coinciden con los filtros
+     */
+    @Transactional(readOnly = true)
+    public List<ProductoDTO> filtrarCatalogo(final String municipio,
+            final String categoria, final String estado) {
+        return filtrar(municipio, categoria, estado).stream()
+                .map(ProductoDTO::desde)
+                .toList();
+    }
+
+    /**
      * Filtra el catálogo de productos activos por municipio y categoría (HU-04).
      * Ruta pública.
      *
@@ -136,8 +152,7 @@ public class ProductoService {
     @Transactional(readOnly = true)
     public List<ProductoDTO> filtrarProductos(final String municipio,
             final String categoria) {
-        List<Producto> resultado = filtrar(municipio, categoria, ESTADO_ACTIVO);
-        return resultado.stream().map(ProductoDTO::desde).toList();
+        return filtrarCatalogo(municipio, categoria, ESTADO_ACTIVO);
     }
 
     private String normalizarFiltro(final String filtro) {

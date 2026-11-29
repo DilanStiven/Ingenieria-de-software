@@ -1,9 +1,8 @@
 package com.agrovalle.agrovalle_connect.exceptions;
 
+import jakarta.validation.ConstraintViolationException;
 import java.util.HashMap;
 import java.util.Map;
-
-import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -16,6 +15,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /**
+     * Maneja errores de negocio con estado HTTP explícito en la excepción.
+     *
+     * @param ex excepción de reseña inválida
+     * @return respuesta con el estado HTTP correspondiente
+     */
     @ExceptionHandler(ResenaInvalidaException.class)
     public ResponseEntity<Map<String, String>> manejarResenaInvalida(
             final ResenaInvalidaException ex) {
@@ -23,93 +28,92 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Maneja el caso de cédula duplicada.
+     * Maneja errores de operación logística con estado HTTP explícito.
      *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 409 con el mensaje de error
+     * @param ex excepción de operación de ruta
+     * @return respuesta con el estado HTTP correspondiente
      */
-    @ExceptionHandler(CedulaDuplicadaException.class)
-    public ResponseEntity<Map<String, String>> manejarCedulaDuplicada(
-            final CedulaDuplicadaException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    @ExceptionHandler(OperacionRutaException.class)
+    public ResponseEntity<Map<String, String>> manejarOperacionRuta(
+            final OperacionRutaException ex) {
+        return respuestaDeError(ex.getMessage(), ex.getStatus());
     }
 
     /**
-     * Maneja intentos de registro con correo ya utilizado.
+     * Maneja errores al registrar una calificación de transporte.
      *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 409
+     * @param ex excepción de calificación de transporte
+     * @return respuesta con el estado HTTP correspondiente
      */
-    @ExceptionHandler(CorreoDuplicadoException.class)
-    public ResponseEntity<Map<String, String>> manejarCorreoDuplicado(
-            final CorreoDuplicadoException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.CONFLICT);
+    @ExceptionHandler(CalificacionTransporteException.class)
+    public ResponseEntity<Map<String, String>> manejarCalificacionTransporte(
+            final CalificacionTransporteException ex) {
+        return respuestaDeError(ex.getMessage(), ex.getStatus());
     }
 
     /**
      * Maneja credenciales inválidas de inicio de sesión.
      *
-     * @param ex excepción lanzada por el servicio
+     * @param ex excepción de credenciales inválidas
      * @return respuesta HTTP 401
      */
     @ExceptionHandler(CredencialesInvalidasException.class)
-    public ResponseEntity<Map<String, String>> manejarCredencialesInvalidas(
+    public ResponseEntity<Map<String, String>> manejarNoAutorizado(
             final CredencialesInvalidasException ex) {
         return respuestaDeError(ex.getMessage(), HttpStatus.UNAUTHORIZED);
     }
 
     /**
-     * Maneja placas de vehículo duplicadas.
+     * Maneja conflictos de unicidad, inventario o estado de pago (HTTP 409).
      *
-     * @param ex excepción lanzada por el servicio
+     * @param ex excepción de conflicto de negocio
      * @return respuesta HTTP 409 con el mensaje de error
      */
-    @ExceptionHandler(PlacaVehiculoDuplicadaException.class)
-    public ResponseEntity<Map<String, String>> manejarPlacaDuplicada(
-            final PlacaVehiculoDuplicadaException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    @ExceptionHandler({
+        CedulaDuplicadaException.class,
+        CorreoDuplicadoException.class,
+        PlacaVehiculoDuplicadaException.class,
+        CantidadNoDisponibleException.class,
+        PagoInvalidoException.class
+    })
+    public ResponseEntity<Map<String, String>> manejarConflicto(
+            final RuntimeException ex) {
+        return respuestaDeError(ex.getMessage(), HttpStatus.CONFLICT);
     }
 
     /**
-     * Maneja productos inexistentes o con una oferta inactiva.
+     * Maneja recursos no encontrados o sin datos disponibles (HTTP 404).
      *
-     * @param ex excepción lanzada por el servicio de contacto
+     * @param ex excepción de recurso no encontrado
      * @return respuesta HTTP 404 con el mensaje de error
      */
-    @ExceptionHandler(OfertaNoDisponibleException.class)
-    public ResponseEntity<Map<String, String>> manejarOfertaNoDisponible(
-            final OfertaNoDisponibleException ex) {
+    @ExceptionHandler({
+        OfertaNoDisponibleException.class,
+        PropietarioNoEncontradoException.class,
+        AgricultorNoEncontradoException.class,
+        PrecioNoDisponibleException.class,
+        OrdenNoEncontradaException.class,
+        VehiculoNoEncontradoException.class,
+        PedidoNoEncontradoException.class
+    })
+    public ResponseEntity<Map<String, String>> manejarNoEncontrado(
+            final RuntimeException ex) {
         return respuestaDeError(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 
     /**
-     * Maneja propietarios inexistentes asociados al token JWT.
+     * Maneja reglas de solicitud inválidas de negocio (HTTP 400).
      *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 404 con el mensaje de error
+     * @param ex excepción de argumento o regla de dominio inválida
+     * @return respuesta HTTP 400 con el mensaje de error
      */
-    @ExceptionHandler(PropietarioNoEncontradoException.class)
-    public ResponseEntity<Map<String, String>> manejarPropietarioNoEncontrado(
-            final PropietarioNoEncontradoException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    }
-
-    /**
-     * Maneja consultas de agricultores inexistentes.
-     *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 404
-     */
-    @ExceptionHandler(AgricultorNoEncontradoException.class)
-    public ResponseEntity<Map<String, String>> manejarAgricultorNoEncontrado(
-            final AgricultorNoEncontradoException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.NOT_FOUND);
+    @ExceptionHandler({
+        FechaCosechaInvalidaException.class,
+        MunicipioNoValidoException.class
+    })
+    public ResponseEntity<Map<String, String>> manejarSolicitudInvalida(
+            final RuntimeException ex) {
+        return respuestaDeError(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
     /**
@@ -121,120 +125,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<Map<String, String>> manejarRestriccionDeParametro(
             final ConstraintViolationException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getConstraintViolations().stream()
+        String mensaje = ex.getConstraintViolations().stream()
                 .findFirst()
                 .map(violation -> violation.getMessage())
-                .orElse("Parámetro de solicitud inválido"));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
-
-    /**
-     * Maneja productos sin transacciones recientes.
-     *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 404 con el mensaje de error
-     */
-    @ExceptionHandler(PrecioNoDisponibleException.class)
-    public ResponseEntity<Map<String, String>> manejarPrecioNoDisponible(
-            final PrecioNoDisponibleException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    }
-
-    /**
-     * Maneja órdenes logísticas inexistentes.
-     *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 404
-     */
-    @ExceptionHandler(OrdenNoEncontradaException.class)
-    public ResponseEntity<Map<String, String>> manejarOrdenNoEncontrada(
-            final OrdenNoEncontradaException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    /**
-     * Maneja vehículos inexistentes.
-     *
-     * @param ex excepción lanzada por el servicio
-     * @return respuesta HTTP 404
-     */
-    @ExceptionHandler(VehiculoNoEncontradoException.class)
-    public ResponseEntity<Map<String, String>> manejarVehiculoNoEncontrado(
-            final VehiculoNoEncontradoException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    /**
-     * Maneja reglas y autorizaciones de operaciones logísticas.
-     *
-     * @param ex error de negocio con estado HTTP explícito
-     * @return respuesta con el estado y mensaje correspondientes
-     */
-    @ExceptionHandler(OperacionRutaException.class)
-    public ResponseEntity<Map<String, String>> manejarOperacionRuta(
-            final OperacionRutaException ex) {
-        return respuestaDeError(ex.getMessage(), ex.getStatus());
-    }
-
-    /**
-     * Maneja errores al registrar una calificación de transporte.
-     *
-     * @param ex error de negocio con estado HTTP explícito
-     * @return respuesta con el estado y mensaje correspondientes
-     */
-    @ExceptionHandler(CalificacionTransporteException.class)
-    public ResponseEntity<Map<String, String>> manejarCalificacionTransporte(
-            final CalificacionTransporteException ex) {
-        return respuestaDeError(ex.getMessage(), ex.getStatus());
-    }
-
-    /**
-     * Maneja fechas de cosecha inválidas (anteriores a hoy).
-     *
-     * @param ex excepción de fecha inválida
-     * @return respuesta HTTP 400 Bad Request
-     */
-    @ExceptionHandler(FechaCosechaInvalidaException.class)
-    public ResponseEntity<Map<String, String>> manejarFechaInvalida(
-            final FechaCosechaInvalidaException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
-
-    /**
-     * Maneja municipios fuera del área soportada por la plataforma.
-     *
-     * @param ex excepción de municipio no válido
-     * @return respuesta HTTP 400 Bad Request
-     */
-    @ExceptionHandler(MunicipioNoValidoException.class)
-    public ResponseEntity<Map<String, String>> manejarMunicipioNoValido(
-            final MunicipioNoValidoException ex) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
-
-    @ExceptionHandler(PedidoNoEncontradoException.class)
-    public ResponseEntity<Map<String, String>> manejarPedidoNoEncontrado(
-            final PedidoNoEncontradoException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    @ExceptionHandler(CantidadNoDisponibleException.class)
-    public ResponseEntity<Map<String, String>> manejarCantidadNoDisponible(
-            final CantidadNoDisponibleException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.CONFLICT);
-    }
-
-    @ExceptionHandler(PagoInvalidoException.class)
-    public ResponseEntity<Map<String, String>> manejarPagoInvalido(
-            final PagoInvalidoException ex) {
-        return respuestaDeError(ex.getMessage(), HttpStatus.CONFLICT);
+                .orElse("Parámetro de solicitud inválido");
+        return respuestaDeError(mensaje, HttpStatus.BAD_REQUEST);
     }
 
     /**
@@ -254,7 +149,8 @@ public class GlobalExceptionHandler {
                 .orElse("Error de validación en los campos");
         errores.put("error", primerMensaje);
 
-        ex.getBindingResult().getFieldErrors().forEach(e -> errores.put(e.getField(), e.getDefaultMessage()));
+        ex.getBindingResult().getFieldErrors()
+                .forEach(e -> errores.put(e.getField(), e.getDefaultMessage()));
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errores);
     }
@@ -265,5 +161,4 @@ public class GlobalExceptionHandler {
         error.put("error", mensaje);
         return ResponseEntity.status(status).body(error);
     }
-
 }

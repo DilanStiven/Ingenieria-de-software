@@ -1,8 +1,8 @@
 package com.agrovalle.agrovalle_connect.controllers;
 
+import com.agrovalle.agrovalle_connect.dtos.ProductoDTO;
 import com.agrovalle.agrovalle_connect.dtos.ProductoRequestDTO;
 import com.agrovalle.agrovalle_connect.dtos.ProductoResponseDTO;
-import com.agrovalle.agrovalle_connect.models.Producto;
 import com.agrovalle.agrovalle_connect.services.ProductoService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -59,9 +59,10 @@ public class ProductoController {
      * @return lista de productos que coinciden con los filtros
      */
     @GetMapping
-    public ResponseEntity<List<Producto>> filtrar(
+    public ResponseEntity<List<ProductoDTO>> filtrar(
             @RequestParam(required = false) final String municipio,
             @RequestParam(required = false) final String categoria) {
-        return ResponseEntity.ok(productoService.filtrar(municipio, categoria, null));
+        return ResponseEntity.ok(
+                productoService.filtrarCatalogo(municipio, categoria, null));
     }
 }

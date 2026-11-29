@@ -50,7 +50,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
                     + "MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
             "spring.datasource.username=sa",
             "spring.datasource.password=",
-            "spring.datasource.driver-class-name=org.h2.Driver"
+            "spring.datasource.driver-class-name=org.h2.Driver",
+            "jwt.secret=clave-secreta-de-prueba-agrovalle-connect-2026-min-256-bits"
         })
 class FlujoPedidoPagoIntegracionTest {
 

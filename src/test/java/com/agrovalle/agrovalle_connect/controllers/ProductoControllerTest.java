@@ -18,9 +18,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.agrovalle.agrovalle_connect.dtos.ProductoDTO;
 import com.agrovalle.agrovalle_connect.exceptions.GlobalExceptionHandler;
 import com.agrovalle.agrovalle_connect.exceptions.MunicipioNoValidoException;
-import com.agrovalle.agrovalle_connect.models.Producto;
 import com.agrovalle.agrovalle_connect.services.ProductoService;
 
 /**
@@ -46,13 +46,13 @@ class ProductoControllerTest {
     @Test
     @DisplayName("Sin filtros responde 200 con arreglo vacío")
     void sinFiltros() throws Exception {
-        when(productoService.filtrar(null, null, null)).thenReturn(List.of());
+        when(productoService.filtrarCatalogo(null, null, null)).thenReturn(List.of());
 
         mockMvc.perform(get(URL).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isEmpty());
 
-        verify(productoService).filtrar(null, null, null);
+        verify(productoService).filtrarCatalogo(null, null, null);
     }
 
     /**
@@ -63,9 +63,10 @@ class ProductoControllerTest {
     @Test
     @DisplayName("Escenario 1: con resultados responde 200 con los productos")
     void conResultados() throws Exception {
-        Producto mango = crearProducto(1L, "Mango", "Dagua", "Frutas", "50", "2500");
-        Producto papaya = crearProducto(2L, "Papaya", "Dagua", "Frutas", "20", "1800");
-        when(productoService.filtrar("Dagua", "Frutas", null)).thenReturn(List.of(mango, papaya));
+        ProductoDTO mango = crearProductoDto(1L, "Mango", "Dagua", "Frutas", "50", "2500");
+        ProductoDTO papaya = crearProductoDto(2L, "Papaya", "Dagua", "Frutas", "20", "1800");
+        when(productoService.filtrarCatalogo("Dagua", "Frutas", null))
+                .thenReturn(List.of(mango, papaya));
 
         mockMvc.perform(get(URL)
                         .param("municipio", "Dagua")
@@ -77,7 +78,7 @@ class ProductoControllerTest {
                 .andExpect(jsonPath("$[0].categoria").value("Frutas"))
                 .andExpect(jsonPath("$[1].nombre").value("Papaya"));
 
-        verify(productoService).filtrar("Dagua", "Frutas", null);
+        verify(productoService).filtrarCatalogo("Dagua", "Frutas", null);
     }
 
     /**
@@ -88,7 +89,7 @@ class ProductoControllerTest {
     @Test
     @DisplayName("Escenario 2: sin resultados responde 200 con arreglo vacío")
     void sinResultados() throws Exception {
-        when(productoService.filtrar("Buga", "Granos", null)).thenReturn(List.of());
+        when(productoService.filtrarCatalogo("Buga", "Granos", null)).thenReturn(List.of());
 
         mockMvc.perform(get(URL)
                         .param("municipio", "Buga")
@@ -97,7 +98,7 @@ class ProductoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isEmpty());
 
-        verify(productoService).filtrar("Buga", "Granos", null);
+        verify(productoService).filtrarCatalogo("Buga", "Granos", null);
     }
 
     /**
@@ -108,30 +109,29 @@ class ProductoControllerTest {
     @Test
     @DisplayName("Escenario 3: municipio no válido responde 400")
     void municipioNoValido() throws Exception {
-        when(productoService.filtrar("Otro", null, null))
+        when(productoService.filtrarCatalogo("Otro", null, null))
                 .thenThrow(new MunicipioNoValidoException("Otro"));
 
         mockMvc.perform(get(URL).param("municipio", "Otro"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("Municipio no válido: Otro"));
 
-        verify(productoService).filtrar("Otro", null, null);
+        verify(productoService).filtrarCatalogo("Otro", null, null);
     }
 
-    private Producto crearProducto(
+    private ProductoDTO crearProductoDto(
             final Long id,
             final String nombre,
             final String municipio,
             final String categoria,
             final String cantidad,
             final String precio) {
-        Producto producto = new Producto();
-        producto.setId(id);
-        producto.setNombre(nombre);
-        producto.setMunicipio(municipio);
-        producto.setCategoria(categoria);
-        producto.setCantidad(new BigDecimal(cantidad));
-        producto.setPrecioUnitario(new BigDecimal(precio));
-        return producto;
+        return new ProductoDTO(
+                id,
+                nombre,
+                municipio,
+                categoria,
+                new BigDecimal(cantidad),
+                new BigDecimal(precio));
     }
 }
