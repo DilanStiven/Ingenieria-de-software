@@ -1,6 +1,5 @@
 package com.agrovalle.agrovalle_connect.models;
 
-import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,15 +8,16 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
+import org.hibernate.annotations.Check;
 
 /**
  * Precio unitario observado en una transacción completada.
  */
 @Entity
-@Table(name = "transaccion_precio",
-        check = @CheckConstraint(
-                name = "ck_transaccion_precio_no_negativo",
-                constraint = "precio_unitario >= 0"))
+@Check(
+        name = "ck_transaccion_precio_no_negativo",
+        constraints = "precio_unitario >= 0")
+@Table(name = "transaccion_precio")
 public class Precio {
 
     private static final int PRODUCTO_LONGITUD_MAXIMA = 100;

@@ -1,6 +1,5 @@
 package com.agrovalle.agrovalle_connect.models;
 
-import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -14,26 +13,28 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.Checks;
 
 /**
  * Vehículo de carga disponible para programar rutas.
  */
 @Entity
+@Checks({
+        @Check(
+                name = "ck_vehiculo_capacidad_positiva",
+                constraints = "capacidad_kg > 0"),
+        @Check(
+                name = "ck_vehiculo_propietario_exclusivo",
+                constraints = "(agricultor_id IS NOT NULL AND transportista_id IS NULL)"
+                        + " OR (agricultor_id IS NULL AND transportista_id IS NOT NULL)")
+})
 @Table(name = "vehiculo",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_vehiculo_placa", columnNames = "placa"),
         indexes = {
                 @Index(name = "idx_vehiculo_agricultor", columnList = "agricultor_id"),
                 @Index(name = "idx_vehiculo_transportista", columnList = "transportista_id")
-        },
-        check = {
-                @CheckConstraint(
-                        name = "ck_vehiculo_capacidad_positiva",
-                        constraint = "capacidad_kg > 0"),
-                @CheckConstraint(
-                        name = "ck_vehiculo_propietario_exclusivo",
-                        constraint = "(agricultor_id IS NOT NULL AND transportista_id IS NULL)"
-                                + " OR (agricultor_id IS NULL AND transportista_id IS NOT NULL)")
         })
 public class Vehiculo {
 

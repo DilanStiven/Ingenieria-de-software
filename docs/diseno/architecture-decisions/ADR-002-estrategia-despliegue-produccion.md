@@ -1,7 +1,7 @@
 # ADR-002: Estrategia de Despliegue en Producción y Disponibilidad de Servicio
 
-* **Estado:** Propuesto / Planificado
-* **Fecha:** 2026-11-15
+* **Estado:** Aceptado; workflow configurado, pendiente de primera validación remota de Producción
+* **Fecha:** 2026-11-29
 * **Autores:** Célula de Desarrollo AgroValle Connect
 * **Contexto Técnico:** Asignatura Ingeniería de Software II - UNIAJC
 
@@ -9,12 +9,11 @@
 
 ## 1. Contexto y Problemática
 
-El proyecto integrador **AgroValle Connect** conectará a productores agrícolas del Valle del Cauca con compradores comerciales urbanos. A diferencia del ambiente de Staging (destinado a pruebas funcionales y validaciones del Product Owner), el entorno de **Producción** requiere:
+El proyecto integrador **AgroValle Connect** conecta a productores agrícolas del Valle del Cauca con compradores comerciales urbanos. Staging se conserva separado para pruebas funcionales; el servicio productivo ya está configurado en Render y requiere:
 
-1. Alta disponibilidad y resiliencia ante picos de tráfico (cosechas de temporada y jornadas de comercialización).
-2. Prevención de caídas de servicio por periodos de inactividad (evitar tiempos de arranque en frío o *Cold Starts* de las capas gratuitas de PaaS).
-3. Estrategia de despliegue con tiempo de inactividad cero (*Zero-Downtime Deployment*).
-4. Persistencia transaccional robusta con réplicas de lectura y respaldos automatizados.
+1. Separación de variables de entorno y secretos entre Staging y Producción.
+2. Despliegue automatizado después de que CI y el despliegue de Staging terminen correctamente.
+3. Verificación del endpoint de salud, del perfil `prod` y de la conexión a PostgreSQL.
 
 ---
 
@@ -36,21 +35,22 @@ El proyecto integrador **AgroValle Connect** conectará a productores agrícolas
 
 ## 3. Decisión Adoptada
 
-Se aprueba la **Opción 2: Plataforma de Contenedores Gestionada (PaaS / CaaS Comercial)** para el entorno de producción futuro:
+Se adopta **Render** para el servicio productivo separado de Staging:
 
-1. **Estrategia de Lanzamiento:** Despliegues progresivos mediante **Rolling Updates** (o Blue/Green) activados desde la rama `main` tras la aprobación de un *Release Tag* oficial (por ejemplo, `v1.0.0`); las reglas están en [`versionamiento.md`](../../versionamiento.md).
-2. **Capa de Persistencia:** Base de datos PostgreSQL gestionada con alta disponibilidad (Multi-AZ), copias de seguridad continuas y cifrado en reposo.
-3. **Monitoreo y Salud:** Verificación continua a través de endpoints de telemetría y health checks automatizados.
+1. **Estrategia de despliegue:** `.github/workflows/cd.yml` ejecuta CI, despliega Staging y luego Producción ante cambios integrados en `main`.
+2. **Secretos de GitHub Actions:** `PROD_DEPLOY_HOOK_URL` y `PROD_URL`; los valores no se almacenan en el repositorio. La aplicación recibe en Render las variables de base de datos y JWT (`DB_URL_VAR`, `DB_USER_VAR`, `DB_PASS_VAR`, `JWT_SECRET_VAR`) y activa `SPRING_PROFILES_ACTIVE=prod`.
+3. **Health check:** `GET /api/v1/estado` debe responder HTTP 200 con perfil `prod`, estado `OK` y `PostgreSQL Connected`. El workflow falla si falta un secreto o no se cumple esa respuesta.
+4. **Release tag:** `v3.0.0-final` se publica en el commit aprobado de `main` después del PR y CI, según [`versionamiento.md`](../../versionamiento.md); no es un disparador anticipado del despliegue.
 
 ---
 
 ## 4. Consecuencias y Mantenibilidad
 
 ### Consecuencias Positivas:
-- **Disponibilidad Continua:** Los usuarios (agricultores y compradores) experimentan transacciones sin interrupciones durante las actualizaciones de versión.
-- **Seguridad en Producción:** Aislamiento estricto de secretos de producción en gestores dedicados (Secret Manager).
-- **Escalabilidad Elástica:** Capacidad de absorber picos de demanda durante temporadas de cosecha en los municipios del Valle.
+- El mismo pipeline valida la compilación, las pruebas, el despliegue a Staging y la salud de Producción.
+- Los hooks de despliegue y la URL de salud no se exponen en el código fuente.
+- El perfil productivo selecciona explícitamente sus variables de entorno y valida la conexión a PostgreSQL.
 
 ### Consecuencias Negativas / Mitigaciones:
-- **Costo Operativo:** A diferencia del ambiente de Staging (gratuito), la producción requiere un presupuesto mensual para garantizar SLA y evitar suspensiones por inactividad.
-- **Mitigación:** Aprovisionamiento inicial con instancias reservadas o escalado a cero en horas no comerciales tras análisis de tráfico.
+- Todo cambio aprobado en `main` activa el despliegue productivo, por lo que la protección de rama, PR, revisión y CI son controles obligatorios.
+- La configuración del workflow no demuestra por sí misma la disponibilidad remota; la primera ejecución debe quedar en verde antes de afirmar que Producción respondió correctamente.

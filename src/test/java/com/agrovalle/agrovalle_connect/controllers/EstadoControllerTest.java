@@ -15,7 +15,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.Map;
 
-@DisplayName("EstadoController - Verificacion de staging")
+@DisplayName("EstadoController - Verificacion de salud")
 class EstadoControllerTest {
 
     @Test
@@ -39,6 +39,24 @@ class EstadoControllerTest {
         assertEquals("staging", respuesta.getBody().get("perfil"));
         assertEquals("PostgreSQL Connected",
                 respuesta.getBody().get("baseDatos"));
+    }
+
+    @Test
+    @DisplayName("Identifica el perfil productivo cuando PostgreSQL responde")
+    void identificaPerfilProductivo() {
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+        Environment environment = mock(Environment.class);
+        when(environment.getActiveProfiles()).thenReturn(new String[]{"prod"});
+        when(jdbcTemplate.queryForObject(eq("SELECT 1"), eq(Integer.class)))
+                .thenReturn(1);
+
+        EstadoController controller =
+                new EstadoController(jdbcTemplate, environment);
+        ResponseEntity<Map<String, String>> respuesta =
+                controller.obtenerEstado();
+
+        assertEquals(HttpStatus.OK, respuesta.getStatusCode());
+        assertEquals("prod", respuesta.getBody().get("perfil"));
     }
 
     @Test
