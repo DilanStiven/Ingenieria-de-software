@@ -27,6 +27,7 @@ import io.jsonwebtoken.security.Keys;
             "spring.datasource.username=sa",
             "spring.datasource.password=",
             "spring.datasource.driver-class-name=org.h2.Driver",
+            "jwt.secret=clave-secreta-de-prueba-agrovalle-connect-2026-min-256-bits",
             "jwt.expiration-ms=86400000"
         })
 class AgricultorAuthIntegrationTest {
