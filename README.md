@@ -35,12 +35,12 @@
 
 ## 2. Célula Scrum y Roles de Ingeniería
 
-| Nombre Completo | Cédula de Ciudadanía | Rol Scrum | Usuario GitHub |
-|---|---|---|---|
-| **Dilan Stiven Castillo Valencia** | CC 1089002055 | Scrum Master | [@DilanStiven](https://github.com/DilanStiven) |
-| **Kevin Estiven Lucumi Polo** | CC 1030534697 | Developer | [@Steven-L777](https://github.com/Steven-L777) |
-| **Carlos Andres Rosales Lara** | CC 1030020342 | Developer | [@adnoireph](https://github.com/adnoireph) |
-| **Santiago Edilmo Hurtado Cuenu** | CC 1089001065 | Developer | [@santiageao](https://github.com/santiageao) |
+| Nombre Completo | Rol Scrum | Usuario GitHub |
+|---|---|---|
+| **Dilan Stiven Castillo Valencia** | Scrum Master | [@DilanStiven](https://github.com/DilanStiven) |
+| **Kevin Estiven Lucumi Polo** | Developer | [@Steven-L777](https://github.com/Steven-L777) |
+| **Carlos Andres Rosales Lara** | Developer | [@adnoireph](https://github.com/adnoireph) |
+| **Santiago Edilmo Hurtado Cuenu** | Developer | [@santiageao](https://github.com/santiageao) |
 
 ---
 
@@ -178,7 +178,7 @@ encontrar la versión canónica de cada entregable.
 | **Auth** | `POST` | `/api/v1/auth/login` | Público | Autenticación con BCrypt y emisión de token JWT. |
 | **Productos** | `POST` | `/api/v1/productos` | Bearer `AGRICULTOR` | Publicación de cosecha y validación de fecha. |
 | **Productos** | `GET` | `/api/v1/productos` | Público | Catálogo con filtros por categoría y municipio. |
-| **Precios** | `GET` | `/api/v1/precios/promedio` | Público | Consulta de precio promedio ponderado regional (24h). |
+| **Precios** | `GET` | `/api/v1/precios/promedio` | Público | Consulta de precio promedio aritmético regional (24h). |
 | **Contacto** | `POST` | `/api/v1/contacto/mensaje` | Autenticado | Intención de compra, pedido pendiente y notificación Observer. |
 | **Pagos** | `POST` | `/api/v1/pagos` | Autenticado | Procesamiento de pasarela virtual, inventario y orden. |
 | **Billetera** | `GET` | `/api/v1/billetera` | Bearer `AGRICULTOR` | Consulta de saldo acreditado y transacciones. |
