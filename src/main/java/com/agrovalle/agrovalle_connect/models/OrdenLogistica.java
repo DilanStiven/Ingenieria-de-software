@@ -1,6 +1,5 @@
 package com.agrovalle.agrovalle_connect.models;
 
-import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -18,33 +17,35 @@ import jakarta.persistence.UniqueConstraint;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.Checks;
 
 /**
  * Orden logística de carga que puede ser alistada y asignada a una ruta.
  */
 @Entity
+@Checks({
+        @Check(
+                name = "ck_orden_logistica_peso_positivo",
+                constraints = "peso_kg > 0"),
+        @Check(
+                name = "ck_orden_logistica_ruta_completa",
+                constraints = "((estado IN ('PENDIENTE_ALISTAMIENTO', 'ALISTADO')"
+                        + " AND vehiculo_id IS NULL AND fecha_salida IS NULL"
+                        + " AND guia_despacho IS NULL)"
+                        + " OR (estado = 'EN_RUTA' AND vehiculo_id IS NOT NULL"
+                        + " AND fecha_salida IS NOT NULL AND guia_despacho IS NOT NULL)"
+                        + " OR (estado IN ('EN_DESTINO', 'ENTREGADO', 'ENTREGADA')"
+                        + " AND vehiculo_id IS NOT NULL"
+                        + " AND fecha_salida IS NOT NULL"
+                        + " AND guia_despacho IS NOT NULL))")
+})
 @Table(name = "orden_logistica",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_orden_logistica_guia", columnNames = "guia_despacho"),
         indexes = {
                 @Index(name = "idx_orden_logistica_estado", columnList = "estado"),
                 @Index(name = "idx_orden_logistica_agricultor", columnList = "agricultor_id")
-        },
-        check = {
-                @CheckConstraint(
-                        name = "ck_orden_logistica_peso_positivo",
-                        constraint = "peso_kg > 0"),
-                @CheckConstraint(
-                        name = "ck_orden_logistica_ruta_completa",
-                        constraint = "((estado IN ('PENDIENTE_ALISTAMIENTO', 'ALISTADO')"
-                                + " AND vehiculo_id IS NULL AND fecha_salida IS NULL"
-                                + " AND guia_despacho IS NULL)"
-                                + " OR (estado = 'EN_RUTA' AND vehiculo_id IS NOT NULL"
-                                + " AND fecha_salida IS NOT NULL AND guia_despacho IS NOT NULL)"
-                                + " OR (estado IN ('EN_DESTINO', 'ENTREGADO', 'ENTREGADA')"
-                                + " AND vehiculo_id IS NOT NULL"
-                                + " AND fecha_salida IS NOT NULL"
-                                + " AND guia_despacho IS NOT NULL))")
         })
 public class OrdenLogistica {
 

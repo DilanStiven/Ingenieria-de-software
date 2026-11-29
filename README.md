@@ -1,9 +1,9 @@
 # AgroValle Connect — Plataforma Agrícola del Valle del Cauca
 
 [![CI Pipeline](https://img.shields.io/badge/CI%20Pipeline-Passing-brightgreen?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
-[![JaCoCo Coverage](https://img.shields.io/badge/JaCoCo-90%25%20instructions%20%7C%2072%25%20branches-brightgreen?style=for-the-badge&logo=codecov&logoColor=white)](target/site/jacoco/index.html)
+[![JaCoCo Coverage](https://img.shields.io/badge/JaCoCo-92.07%25%20instructions%20%7C%2073.85%25%20branches-brightgreen?style=for-the-badge&logo=codecov&logoColor=white)](docs/dod.md)
 [![Java 17](https://img.shields.io/badge/Java-17%20(LTS)-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-brightgreen?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-3FN%20Relational-blue?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Flyway Migrations](https://img.shields.io/badge/Flyway-V1%20..%20V22-red?style=for-the-badge&logo=flyway&logoColor=white)](src/main/resources/db/migration)
 [![Quality Standard](https://img.shields.io/badge/Standard-ISO%2FIEC%2025010-blueviolet?style=for-the-badge)](docs/dod.md)
@@ -110,7 +110,8 @@ agrovalle-connect/
 │   │   │   └── strategies/             # Estrategias de Flete (Patrón Strategy)
 │   │   └── resources/
 │   │       ├── application.properties  # Perfil por defecto (Desarrollo local)
-│   │       ├── application-staging.yml # Perfil desacoplado con variables de entorno
+│   │       ├── application-staging.yml # Perfil Staging con variables de entorno
+│   │       ├── application-prod.yml    # Perfil Producción con variables de entorno
 │   │       └── db/migration/           # 22 Migraciones SQL Flyway (V1..V22)
 │   └── test/
 │       ├── java/                       # 45 Clases de Pruebas Unitarias e Integración
@@ -144,7 +145,7 @@ gitGraph
 ```
 
 El proyecto usa tags SemVer por Sprint; consulta la [política de versionamiento](docs/versionamiento.md).
-El tag `v1.0.0` se publicará sobre el incremento estable de Sprint 4 después de su integración y aprobación.
+El tag `v3.0.0-final` se publicará sobre el incremento final después de su integración y aprobación en `main`.
 
 ### Reglas de Gobernanza en Git
 1. **Protección de Ramas:** Nadie programa directamente sobre `main` ni `develop`. Prohibido el uso de `push --force`.

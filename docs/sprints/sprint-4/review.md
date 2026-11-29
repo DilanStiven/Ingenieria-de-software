@@ -11,7 +11,7 @@
 | **Equipo Scrum** | Grupo 5 |
 | **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu |
 | **Sprint** | Sprint 4 (23/11/2026 – 25/11/2026) |
-| **Versión objetivo del incremento** | `v1.0.0` (tag pendiente de aprobación e integración en `main`) |
+| **Versión objetivo del incremento** | `v3.0.0-final` (tag pendiente de aprobación e integración en `main`) |
 | **Fecha de la Review** | 25/11/2026 (realizada, según confirmación del equipo) |
 | **Asistentes** | Pendiente de transcribir desde la minuta |
 | **Archivo** | `docs/sprints/sprint-4/review.md` |
@@ -197,3 +197,12 @@ ramas. No se ha acreditado una ejecución contra PostgreSQL real.
 - Planning: [`planning.md`](planning.md)
 - Daily Scrum: [`../../bitacora-daily-scrum.md`](../../bitacora-daily-scrum.md)
 - Retrospectiva: [`retrospective.md`](retrospective.md)
+
+## 11. Validación posterior de Spring Boot 3.x
+
+El 29/11/2026, sobre la rama de trabajo de cumplimiento, se ejecutó
+`.\mvnw.cmd clean verify checkstyle:check` con **Spring Boot 3.5.16 y `--release 17`**. La JVM
+local que ejecutó Maven fue JDK 21. Resultado: BUILD SUCCESS; 172 pruebas, 0 fallos, 0 errores,
+0 omitidas; JaCoCo
+92,07% en instrucciones y 73,85% en ramas; Checkstyle, 0 violaciones. Esta validación local no
+representa un despliegue ni una prueba contra la base de datos productiva.

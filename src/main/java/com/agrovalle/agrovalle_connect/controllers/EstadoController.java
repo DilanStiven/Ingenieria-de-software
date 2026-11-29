@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Expone el estado operativo de AgroValle Connect en staging.
+ * Expone el estado operativo de AgroValle Connect.
  */
 @RestController
 @RequestMapping("/api/v1/estado")
@@ -44,14 +44,14 @@ public class EstadoController {
         Map<String, String> respuesta = new LinkedHashMap<>();
         respuesta.put("aplicacion", "AgroValle Connect");
 
-        boolean stagingActivo = false;
+        String perfilActivo = "default";
         for (String perfil : environment.getActiveProfiles()) {
-            if ("staging".equals(perfil)) {
-                stagingActivo = true;
+            if ("staging".equals(perfil) || "prod".equals(perfil)) {
+                perfilActivo = perfil;
                 break;
             }
         }
-        respuesta.put("perfil", stagingActivo ? "staging" : "default");
+        respuesta.put("perfil", perfilActivo);
 
         try {
             jdbcTemplate.queryForObject("SELECT 1", Integer.class);

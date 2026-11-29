@@ -8,7 +8,7 @@ Ingeniería de Software II \| Proyecto AgroValle \| Grupo 5
 
 ## 1. Objetivo
 
-Este documento describe la arquitectura de software del proyecto: el estilo arquitectónico elegido (MVC en capas), la organización de paquetes, los diagramas de componentes, secuencia y despliegue, y los patrones de diseño aplicados. La tecnología base es Java 17, Spring Boot 4.1.1, Spring Data JPA y PostgreSQL.
+Este documento describe la arquitectura de software del proyecto: el estilo arquitectónico elegido (MVC en capas), la organización de paquetes, los diagramas de componentes, secuencia y despliegue, y los patrones de diseño aplicados. La tecnología base es Java 17, Spring Boot 3.5.16, Spring Data JPA y PostgreSQL.
 
 > **Estado de los diagramas:** las imágenes de componentes, secuencia y despliegue son artefactos
 > del diseño académico inicial. Las vistas Mermaid de esta sección documentan la arquitectura

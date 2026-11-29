@@ -27,20 +27,20 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
 - [x] **Pruebas Unitarias e Integración (JUnit 5 + Mockito):**
   - Cobertura de pruebas unitarias sobre toda la lógica de negocio en la capa de servicios (`@Service`).
   - Pruebas de integración sobre controladores REST mediante `MockMvc` validando códigos HTTP (200, 201, 400, 401, 403, 404).
-  - Última verificación limpia: 171 pruebas, 0 fallos, 0 errores y 1 omitida (`clean verify`).
+  - Última verificación limpia con Spring Boot 3.5.16: 172 pruebas, 0 fallos, 0 errores y 0 omitidas (`clean verify`).
 - [x] **Umbral Estricto de Cobertura JaCoCo:**
   - La ejecución de `./mvnw verify` (o `.\mvnw.cmd verify`) certifica una cobertura global superior o igual al **60%** en instrucciones y ramas.
-  - Último reporte local verificado: **90% en instrucciones y 72% en ramas** (25/11/2026).
+  - Último reporte local verificado: **92,07% en instrucciones y 73,85% en ramas** (29/11/2026).
 
 ### B. Seguridad y Protección de Datos Sensibles
 - [x] **Autenticación y Autorización Stateless (Spring Security + JWT):**
   - Endpoints protegidos mediante tokens criptográficos JWT firmados (HMAC-SHA256) con expiración controlada.
   - Roles implementados en `RolUsuario`: `AGRICULTOR` y `TRANSPORTISTA`. No existe un rol independiente de comprador; revisar este límite respecto a la autorización de las operaciones de compra y calificación.
 - [x] **Cifrado de Contraseñas:** Ninguna credencial se persiste en texto plano; almacenamiento mediante hash irreversible con `BCryptPasswordEncoder`.
-- [ ] **Aislamiento de Secretos (Zero Hardcoded Secrets):**
+- [x] **Aislamiento de Secretos (Zero Hardcoded Secrets):**
   - Prohibición absoluta de credenciales, IPs o tokens quemados en código fuente o archivos versionados.
-  - La aplicación obtiene DB/JWT desde variables de entorno de Render (`DB_URL_VAR`, `DB_USER_VAR`, `DB_PASS_VAR`, `JWT_SECRET_VAR`); GitHub Actions usa `DEPLOY_HOOK_URL`.
-  - La guía pide cinco variables en GitHub Secrets (`STAGING_DB_URL`, `STAGING_DB_USER`, `STAGING_DB_PASSWORD`, `JWT_SECRET_KEY`, `DEPLOY_HOOK_URL`). La configuración actual no coincide y queda pendiente validar con la docente antes de cambiar dónde se administran las credenciales.
+  - La aplicación obtiene DB/JWT desde variables de entorno de Render (`DB_URL_VAR`, `DB_USER_VAR`, `DB_PASS_VAR`, `JWT_SECRET_VAR`); GitHub Actions obtiene los hooks y URLs de salud desde Secrets.
+  - El CD productivo requiere `PROD_DEPLOY_HOOK_URL` y `PROD_URL`; los valores son externos y no se guardan en el repositorio.
 
 ### C. Mantenibilidad, Clean Code y Patrones de Diseño
 - [x] **Verificación Estática de Código (Checkstyle):**
@@ -65,9 +65,10 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
 - [x] **Pipeline de Integración Continua (CI):**
   - Todo Pull Request dispara automáticamente `.github/workflows/ci.yml` ejecutando compilación limpia, linter Checkstyle, suite JUnit 5 y verificación JaCoCo.
 - [x] **Pipeline de Despliegue Continuo (CD):**
-  - Todo merge a la rama `main` ejecuta `.github/workflows/cd.yml` condicionado a `needs: verify-and-test`, activando el Webhook de despliegue automatizado hacia el entorno Staging PaaS (Render / Railway).
-- [x] **Verificación de Salud Remota (Health Check):**
-  - El servicio publicado en la nube responde satisfactoriamente `HTTP 200 OK` en el endpoint público `/api/v1/estado`.
+  - `.github/workflows/cd.yml` ejecuta CI, despliega Staging y después Producción en Render al integrarse cambios en `main`.
+  - El job productivo valida que existan sus Secrets; si faltan, el deploy falla explícitamente.
+- [ ] **Verificación de Salud Remota (Health Check):**
+  - El endpoint `/api/v1/estado` comprueba HTTP 200 y PostgreSQL. Staging tiene una respuesta 200 verificada; la verificación remota de Producción queda pendiente de la primera ejecución exitosa del job de producción.
 
 ### F. Trazabilidad, Documentación y Gestión Ágil
 - [x] **Estrategia de Ramificación GitFlow:**
@@ -79,8 +80,9 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
   - Requerimientos formalizados bajo ISO/IEC/IEEE 29148:2018 y Backlog BDD en `docs/requirements/`.
   - Diagramas UML en `docs/diseno/architecture/diagramas-uml.md`. La guía usa HU-12/HU-13 para escenarios distintos a los del Backlog aprobado; HU-08, HU-13, HU-14 y HU-15 ya se implementaron según el Backlog, aunque el flujo integrado de entrega conserva brechas descritas en la Review de Sprint 4.
   - Decisiones de arquitectura en `docs/diseno/architecture-decisions/ADR-001-despliegue-staging-paas.md` y `ADR-002-estrategia-despliegue-produccion.md`.
-  - [ ] Completar los puntos diarios y los gráficos de Burndown/CFD y añadir evidencia fuente en `docs/metrics/sprint-metrics-corte3.md`; faltan datos históricos del tablero.
-- [ ] **Code Freeze:** Publicar el tag `v1.0.0` sobre el commit final aprobado de Sprint 4 en `main`, después del PR y de CI. Los tags retrospectivos `v0.1.0`, `v0.2.0` y `v0.3.0` identifican los hitos de los Sprints 1 a 3; la política está en [`versionamiento.md`](versionamiento.md).
+  - [x] Publicar la velocidad verificable y un proxy de Lead Time con fuente y método en `docs/metrics/sprint-metrics-corte3.md`.
+  - [ ] Completar Burndown por Sprint, CFD histórico y Cycle Time; el historial necesario no aparece en las vistas del tablero consultadas.
+- [ ] **Code Freeze:** Publicar el tag exacto `v3.0.0-final` sobre el commit final aprobado de `main`, después del PR y de CI. Los tags retrospectivos `v0.1.0`, `v0.2.0` y `v0.3.0` identifican hitos anteriores; la política está en [`versionamiento.md`](versionamiento.md).
 
 ---
 
@@ -95,5 +97,5 @@ El equipo de desarrollo ratifica su compromiso con este contrato de calidad téc
 | **Developer** | Carlos Andres Rosales Lara | `@adnoireph` | *Aprobado y Ratificado* |
 | **Developer** | Santiago Edilmo Hurtado Cuenu | `@santiageao` | *Aprobado y Ratificado* |
 
-**Fecha de Actualización y Cierre de Contrato:** 19 de Noviembre de 2026  
+**Fecha de última actualización:** 29 de Noviembre de 2026
 **Aprobación del Product Owner:** Paola Andrea Bedoya Toro (Docente Titular)
