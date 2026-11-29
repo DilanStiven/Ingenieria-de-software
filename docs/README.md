@@ -77,7 +77,7 @@ Los artefactos de arquitectura y diseño se mantienen bajo `docs/diseno/`, segú
 
 - [`diseno/architecture/diagramas-uml.md`](diseno/architecture/diagramas-uml.md): diagramas UML del sistema y diferencias frente a los casos académicos requeridos.
 - [`diseno/architecture-decisions/ADR-001-despliegue-staging-paas.md`](diseno/architecture-decisions/ADR-001-despliegue-staging-paas.md): decisión de despliegue de staging en Render.
-- [`diseno/architecture-decisions/ADR-002-estrategia-despliegue-produccion.md`](diseno/architecture-decisions/ADR-002-estrategia-despliegue-produccion.md): propuesta para despliegue de producción.
+- [`diseno/architecture-decisions/ADR-002-estrategia-despliegue-produccion.md`](diseno/architecture-decisions/ADR-002-estrategia-despliegue-produccion.md): despliegue automatizado de Staging y Producción en Render.
 - [`diseno/Documento_de_arquitectura.md`](diseno/Documento_de_arquitectura.md): Arquitectura propuesta en 4 capas y patrones GoF.
 - [`diseno/Documento_de_normalizacion.md`](diseno/Documento_de_normalizacion.md): Justificación de la normalización del modelo relacional en 3FN.
 - [`diseno/Documento_de_prototipado.md`](diseno/Documento_de_prototipado.md): Flujo de pantallas y wireframes UI/UX.
@@ -88,10 +88,10 @@ Los artefactos de arquitectura y diseño se mantienen bajo `docs/diseno/`, segú
 
 ## 5. Estado Tecnológico Actual (Línea Base del Sprint 4)
 
-- **Plataforma:** Java 17 LTS (Eclipse Temurin) con Spring Boot 4.1.1.
+- **Plataforma:** Java 17 LTS (Eclipse Temurin) con Spring Boot 3.5.16.
 - **Control de Calidad:** Checkstyle (Google Java Style) con **0 violaciones estáticas**.
-- **Pruebas Automatizadas:** **45 archivos de pruebas** (`JUnit 5 + Mockito + MockMvc`); la última verificación de Sprint 4 registró 160 pruebas, 0 fallos y 1 omitida.
-- **Cobertura de Código JaCoCo:** **91% en instrucciones** y **76% en ramas** (superando el umbral contractual del 60%).
+- **Pruebas Automatizadas:** **45 archivos de pruebas** (`JUnit 5 + Mockito + MockMvc`); la última verificación registró 172 pruebas, 0 fallos, 0 errores y 0 omitidas.
+- **Cobertura de Código JaCoCo:** **92,07% en instrucciones** y **73,85% en ramas** (superando el umbral contractual del 60%).
 - **Persistencia:** PostgreSQL con 22 scripts de migración secuenciales e inmutables Flyway (`V1` a `V22`).
 - **HU-08:** el transportista asignado registra `EN_DESTINO` y confirma `ENTREGADA`; la llegada
   persiste una notificación consultable por el comprador en `GET /api/v1/notificaciones/comprador`.

@@ -1,7 +1,6 @@
 package com.agrovalle.agrovalle_connect.models;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -10,22 +9,23 @@ import jakarta.persistence.Index;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import org.hibernate.annotations.Check;
 
 /**
  * Notificación en la bandeja de un agricultor.
  */
 @Entity
+@Check(
+        name = "ck_notificacion_destinatario",
+        constraints = "((agricultor_id IS NOT NULL AND comprador_id IS NULL)"
+                + " OR (agricultor_id IS NULL AND comprador_id IS NOT NULL))")
 @Table(name = "notificacion",
         indexes = {
                 @Index(name = "idx_notificacion_agricultor_fecha",
                         columnList = "agricultor_id, fecha_creacion"),
                 @Index(name = "idx_notificacion_comprador_fecha",
                         columnList = "comprador_id, fecha_creacion")
-        },
-        check = @CheckConstraint(
-                name = "ck_notificacion_destinatario",
-                constraint = "((agricultor_id IS NOT NULL AND comprador_id IS NULL)"
-                        + " OR (agricultor_id IS NULL AND comprador_id IS NOT NULL))"))
+        })
 public class Notificacion {
 
     @Id

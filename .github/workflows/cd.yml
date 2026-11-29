@@ -1,4 +1,4 @@
-name: Continuous Deployment (CD) - Staging Pipeline
+name: Continuous Deployment (CD) - Staging and Production
 
 on:
   push:
@@ -69,5 +69,49 @@ jobs:
             sleep 20
           done
           echo "::error::El servicio no respondió HTTP 200 tras 5 intentos"
+          exit 1
+
+  deploy-to-production:
+    name: Deploy Application to Production
+    needs: [verify-and-test, deploy-to-staging]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Production Deployment Webhook
+        env:
+          PROD_DEPLOY_HOOK_URL: ${{ secrets.PROD_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$PROD_DEPLOY_HOOK_URL" ]; then
+            echo "::error::PROD_DEPLOY_HOOK_URL no está configurado en GitHub Secrets"
+            exit 1
+          fi
+          echo "Ejecutando despliegue automático al ambiente de producción..."
+          curl --fail --silent --show-error --location --request POST "$PROD_DEPLOY_HOOK_URL"
+
+      - name: Wait for production service to be ready
+        run: sleep 60
+
+      - name: Verify production health and database
+        env:
+          PROD_URL: ${{ secrets.PROD_URL }}
+        run: |
+          if [ -z "$PROD_URL" ]; then
+            echo "::error::PROD_URL no está configurado en GitHub Secrets"
+            exit 1
+          fi
+          HEALTH_URL="${PROD_URL%/}/api/v1/estado"
+          for i in 1 2 3 4 5; do
+            STATUS=$(curl --silent --show-error --output "$RUNNER_TEMP/prod-health.json" \
+              --write-out "%{http_code}" --max-time 15 "$HEALTH_URL") || STATUS="000"
+            echo "Intento $i — HTTP $STATUS"
+            if [ "$STATUS" = "200" ] \
+              && jq --exit-status '.perfil == "prod" and .estado == "OK" and .baseDatos == "PostgreSQL Connected"' \
+                "$RUNNER_TEMP/prod-health.json" > /dev/null; then
+              echo "Servicio productivo saludable con PostgreSQL (HTTP 200)"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Producción no respondió con perfil prod y PostgreSQL saludable"
           exit 1
 

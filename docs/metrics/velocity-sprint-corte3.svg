@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+  <title id="title">Velocidad por Sprint con datos verificables</title>
+  <desc id="desc">Puntos comprometidos y completados: Sprint 1, 10 y 10; Sprint 2, sin dato verificable; Sprint 3, 12 y 12; Sprint 4, 9 y 9.</desc>
+  <rect width="800" height="420" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#172b4d">Velocidad por Sprint (Story Points)</text>
+  <line x1="88" y1="330" x2="748" y2="330" stroke="#667085" stroke-width="1.5"/>
+  <line x1="88" y1="70" x2="88" y2="330" stroke="#667085" stroke-width="1.5"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#475467" text-anchor="end">
+    <text x="76" y="334">0</text>
+    <text x="76" y="291">2</text>
+    <text x="76" y="248">4</text>
+    <text x="76" y="204">6</text>
+    <text x="76" y="161">8</text>
+    <text x="76" y="118">10</text>
+    <text x="76" y="75">12</text>
+  </g>
+  <g stroke="#e4e7ec" stroke-width="1">
+    <line x1="88" y1="287" x2="748" y2="287"/>
+    <line x1="88" y1="243" x2="748" y2="243"/>
+    <line x1="88" y1="200" x2="748" y2="200"/>
+    <line x1="88" y1="157" x2="748" y2="157"/>
+    <line x1="88" y1="113" x2="748" y2="113"/>
+    <line x1="88" y1="70" x2="748" y2="70"/>
+  </g>
+  <g>
+    <rect x="142" y="113" width="34" height="217" fill="#667085"/>
+    <rect x="184" y="113" width="34" height="217" fill="#12a36f"/>
+    <text x="159" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#344054">10</text>
+    <text x="201" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#067647">10</text>
+    <text x="180" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#344054">Sprint 1</text>
+  </g>
+  <g>
+    <text x="360" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#b54708">N/D</text>
+    <text x="360" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#344054">Sprint 2</text>
+  </g>
+  <g>
+    <rect x="482" y="70" width="34" height="260" fill="#667085"/>
+    <rect x="524" y="70" width="34" height="260" fill="#12a36f"/>
+    <text x="499" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#344054">12</text>
+    <text x="541" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#067647">12</text>
+    <text x="520" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#344054">Sprint 3</text>
+  </g>
+  <g>
+    <rect x="642" y="135" width="34" height="195" fill="#667085"/>
+    <rect x="684" y="135" width="34" height="195" fill="#12a36f"/>
+    <text x="659" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#344054">9</text>
+    <text x="701" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#067647">9</text>
+    <text x="680" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#344054">Sprint 4</text>
+  </g>
+  <rect x="242" y="384" width="15" height="15" fill="#667085"/>
+  <text x="264" y="397" font-family="Arial, sans-serif" font-size="13" fill="#344054">Comprometidos</text>
+  <rect x="390" y="384" width="15" height="15" fill="#12a36f"/>
+  <text x="412" y="397" font-family="Arial, sans-serif" font-size="13" fill="#344054">Completados</text>
+  <text x="400" y="414" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#667085">Sprint 2 excluido del promedio: acta de cierre sin velocidad verificable</text>
+</svg>

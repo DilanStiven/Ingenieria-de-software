@@ -330,28 +330,39 @@ flowchart LR
     Servicios --> Estrategias
 ```
 
-## 9. Despliegue de staging
+## 9. Despliegues de Staging y Producción
 
-La aplicación y su base de datos de staging están desplegadas en Render. PostgreSQL también está
-alojado en Render; no se usa Neon. El workflow ejecuta las verificaciones antes de invocar el Deploy
-Hook.
+Staging y Producción son servicios separados en Render. El workflow valida CI, despliega Staging y
+después invoca el hook productivo. El perfil `prod` usa variables de entorno propias; el job final
+verifica HTTP 200, perfil `prod` y conectividad PostgreSQL. La primera verificación remota de
+Producción queda pendiente de una ejecución del workflow sobre `main`.
 
 ```mermaid
 flowchart LR
     Cliente["Cliente HTTP / Postman"]
     Repo["Repositorio GitHub: main"]
     CI["GitHub Actions: verify-and-test"]
-    CD["GitHub Actions: deploy-to-staging"]
-    Hook["Deploy Hook de Render"]
-    App["Render Web Service: contenedor Docker / Java 17 / Spring Boot"]
-    DB[("Render PostgreSQL")]
+    StagingCD["GitHub Actions: deploy-to-staging"]
+    ProdCD["GitHub Actions: deploy-to-production"]
+    StagingHook["DEPLOY_HOOK_URL"]
+    ProdHook["PROD_DEPLOY_HOOK_URL"]
+    StagingApp["Render Web Service: Staging"]
+    ProdApp["Render Web Service: Producción / perfil prod"]
+    StagingDB[("PostgreSQL Staging")]
+    ProdDB[("PostgreSQL Producción")]
 
-    Cliente -->|"HTTPS"| App
+    Cliente -->|"HTTPS"| StagingApp
+    Cliente -->|"HTTPS"| ProdApp
     Repo -->|"push a main"| CI
-    CI -->|"si pasa"| CD
-    CD -->|"DEPLOY_HOOK_URL"| Hook
-    Hook -->|"iniciar despliegue"| App
-    App -->|"JDBC / PostgreSQL"| DB
+    CI -->|"si pasa"| StagingCD
+    StagingCD --> StagingHook
+    StagingHook --> StagingApp
+    StagingApp --> StagingDB
+    StagingCD -->|"si termina correctamente"| ProdCD
+    ProdCD --> ProdHook
+    ProdHook --> ProdApp
+    ProdApp --> ProdDB
+    ProdCD -->|"PROD_URL/api/v1/estado"| ProdApp
 ```
 
 ## Brechas frente a la guía
@@ -366,4 +377,5 @@ flowchart LR
 - **Notificación de llegada:** la implementación actual persiste una notificación para el
   comprador después del commit y expone la bandeja autenticada; la Review conserva el corte previo
   al cierre técnico y su actualización posterior.
-- **Despliegue:** se refleja Render con PostgreSQL en Render, no Neon.tech.
+- **Despliegue:** Staging y Producción se muestran separados en Render; el health check productivo
+  queda pendiente hasta que el workflow se ejecute sobre `main`.
