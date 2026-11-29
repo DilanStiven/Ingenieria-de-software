@@ -11,7 +11,7 @@
 | **Asignatura** | Ingeniería de Software II — UNIAJC |
 | **Período / Docente** | 2-2026 / Paola Andrea Bedoya Toro |
 | **Equipo Scrum** | Grupo 5 |
-| **Integrantes** | Carlos Andres Rosales Lara CC 1030020342, Kevin Estiven Lucumi Polo CC 1030534697, Dilan Stiven Castillo Valencia CC 1089002055, Santiago Edilmo Hurtado Cuenu CC 1089001065|
+| **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu|
 | **Duración del Sprint** | 2 semanas (24/09/2026 – 09/10/2026) |
 | **Archivo** | `docs/sprints/sprint-1/planning.md` |
 | **Norma de calidad** | ISO/IEC 25010:2011 |

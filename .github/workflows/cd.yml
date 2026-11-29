@@ -45,3 +45,29 @@ jobs:
           fi
           echo "Ejecutando despliegue automático al ambiente Staging..."
           curl --fail --silent --show-error --location --request POST "$DEPLOY_HOOK_URL"
+
+      - name: Wait for service to be ready
+        run: sleep 60
+
+      - name: Health-check del servicio desplegado
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          if [ -z "$STAGING_URL" ]; then
+            echo "::warning::STAGING_URL no está configurado — omitiendo health-check"
+            exit 0
+          fi
+          echo "Verificando salud del servicio en $STAGING_URL ..."
+          for i in 1 2 3 4 5; do
+            STATUS=$(curl --silent --output /dev/null --write-out "%{http_code}" \
+              --max-time 15 "$STAGING_URL/api/v1/estado" || echo "000")
+            echo "Intento $i — HTTP $STATUS"
+            if [ "$STATUS" = "200" ]; then
+              echo "✅ Servicio saludable (HTTP 200)"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::El servicio no respondió HTTP 200 tras 5 intentos"
+          exit 1
+

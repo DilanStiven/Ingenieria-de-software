@@ -17,17 +17,29 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtService {
 
+    /** Longitud mínima del secreto JWT en bytes (256 bits = 32 bytes). */
+    private static final int SECRETO_MIN_BYTES = 32;
+
     private final SecretKey clave;
     private final long expiracionMs;
 
     /**
      * Crea el servicio con la clave secreta y el tiempo de vida del token.
+     * <p>Falla al iniciar si la variable de entorno {@code JWT_SECRET} no está
+     * configurada o tiene menos de 32 caracteres, evitando así que la aplicación
+     * arranque con un secreto débil o conocido.</p>
      *
-     * @param secreto clave secreta (mínimo 32 caracteres)
+     * @param secreto clave secreta (mínimo 32 caracteres / 256 bits)
      * @param expiracionMs duración del token en milisegundos
+     * @throws IllegalArgumentException si el secreto es nulo o tiene menos de 32 bytes
      */
     public JwtService(@Value("${jwt.secret}") final String secreto,
             @Value("${jwt.expiration-ms}") final long expiracionMs) {
+        if (secreto == null || secreto.getBytes(StandardCharsets.UTF_8).length < SECRETO_MIN_BYTES) {
+            throw new IllegalArgumentException(
+                    "JWT_SECRET debe tener al menos " + SECRETO_MIN_BYTES
+                    + " caracteres (256 bits). Configure la variable de entorno JWT_SECRET.");
+        }
         this.clave = Keys.hmacShaKeyFor(secreto.getBytes(StandardCharsets.UTF_8));
         this.expiracionMs = expiracionMs;
     }

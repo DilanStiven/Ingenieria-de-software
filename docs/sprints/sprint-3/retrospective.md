@@ -9,7 +9,7 @@
 | --- | --- |
 | **Proyecto** | AgroValle Connect |
 | **Equipo Scrum** | Grupo 5 |
-| **Integrantes** | Carlos Andres Rosales Lara CC 1030020342, Kevin Estiven Lucumi Polo CC 1030534697, Dilan Stiven Castillo Valencia CC 1089002055, Santiago Edilmo Hurtado Cuenu CC 1089001065 |
+| **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu |
 | **Sprint** | Sprint 3 (13/11/2026 – 20/11/2026) |
 | **Fecha de la Retrospectiva** | 16/11/2026 (reunión formal realizada) |
 | **Técnica utilizada** | Start / Stop / Continue |
