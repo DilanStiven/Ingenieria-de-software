@@ -9,7 +9,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,6 +51,22 @@ public class ProductoController {
         Long agricultorId = Long.parseLong(auth.getName());
         ProductoResponseDTO response = productoService.publicar(dto, agricultorId);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    /**
+     * Despublica manualmente una cosecha propia.
+     *
+     * @param productoId identificador del producto
+     * @param auth autenticación del agricultor propietario
+     * @return respuesta sin contenido
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> despublicar(
+            @PathVariable("id") final Long productoId,
+            final Authentication auth) {
+        Long agricultorId = Long.parseLong(auth.getName());
+        productoService.despublicar(productoId, agricultorId);
+        return ResponseEntity.noContent().build();
     }
 
     /**

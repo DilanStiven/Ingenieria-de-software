@@ -82,7 +82,7 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
   - Decisiones de arquitectura en `docs/diseno/architecture-decisions/ADR-001-despliegue-staging-paas.md` y `ADR-002-estrategia-despliegue-produccion.md`.
   - [x] Publicar la velocidad verificable y un proxy de Lead Time con fuente y método en `docs/metrics/sprint-metrics-corte3.md`.
   - [ ] Completar Burndown por Sprint, CFD histórico y Cycle Time; el historial necesario no aparece en las vistas del tablero consultadas.
-- [ ] **Code Freeze:** Publicar el tag exacto `v3.0.0-final` sobre el commit final aprobado de `main`, después del PR y de CI. Los tags retrospectivos `v0.1.0`, `v0.2.0` y `v0.3.0` identifican hitos anteriores; la política está en [`versionamiento.md`](versionamiento.md).
+- [ ] **Code Freeze:** Publicar el tag `v1.0.0` sobre el incremento estable aprobado de Sprint 4 en `main` y, sobre el mismo commit final, publicar también `v3.0.0-final` después del PR y de CI/CD. Los tags retrospectivos `v0.1.0`, `v0.2.0` y `v0.3.0` identifican hitos anteriores; la política está en [`versionamiento.md`](versionamiento.md).
 
 ---
 
