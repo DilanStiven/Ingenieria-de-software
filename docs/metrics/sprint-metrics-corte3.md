@@ -18,8 +18,8 @@ Documentar las métricas que pueden verificarse para los **Sprints 1 a 4**, dist
 ## 2. Velocidad del Equipo (Velocity)
 
 Solo se reportan compromisos y cierres respaldados por el Planning, la Review o el tablero de
-GitHub Projects. Para Sprint 2, la captura del tablero verifica las historias HU-03, HU-06 y HU-07
-en Done con iteración Sprint 2.
+GitHub Projects. El gráfico del tablero agrupa la suma del campo `Estimate` por la iteración
+`Sprint`; los cierres siguen respaldados por las actas de cada Sprint.
 
 | Sprint | Story Points comprometidos | Story Points completados | Cumplimiento | Fuente / observación |
 |:---:|:---:|:---:|:---:|---|
@@ -29,6 +29,12 @@ en Done con iteración Sprint 2.
 | **Sprint 4** | 9 SP | 9 SP | 100 % | Planning y Review registran cuatro historias, 9/9 SP ([planning](../sprints/sprint-4/planning.md), [review](../sprints/sprint-4/review.md)). |
 
 ![Velocity chart con los cierres verificables](velocity-sprint-corte3.svg)
+
+El gráfico actualizado de GitHub Projects [Velocidad por Sprint (SP)](https://github.com/users/DilanStiven/projects/2/insights/4)
+confirma 10, 9, 12 y 9 SP por iteración. El 30/11/2026 se conciliaron los campos del tablero con
+los Planning aprobados: HU-05 (#37) pasó de 2 a 3 SP y HU-13 (#45) de 3 a 2 SP; Sprint 3 quedó
+con fechas 13–20/11 y Sprint 4, según confirmación del equipo, 21–23/11, con Planning y reparto
+el 20/11. El gráfico no reconstruye por sí solo cuándo se completó cada historia.
 
 El promedio descriptivo de los cuatro cierres verificables (Sprints 1, 2, 3 y 4) es **10,25 SP**.
 
@@ -84,6 +90,9 @@ Una línea ideal y una línea real de burndown no se pueden reconstruir de forma
 | Gráfico Burndown diario | Pendiente de una exportación histórica por Sprint con estimaciones y fechas |
 
 La serie de ejemplo de la guía no corresponde a los datos del proyecto y no se reutiliza.
+Para futuros Sprints, usar el registro diario descrito en
+[`kanban-policies.md`](../kanban-policies.md) y su plantilla; eso no recupera los datos de los
+Sprints ya cerrados.
 
 ---
 
@@ -99,6 +108,9 @@ estado en un momento dado, no el historial diario requerido para un CFD.
 | Conteo actual observado (29/11/2026) | 93 Done; 1 Code Review / Testing |
 | Conteo diario por estado | No disponible en la vista consultada |
 | Gráfico CFD acumulado | Pendiente de historial diario de transiciones de estado |
+
+El registro diario de estados para futuros Sprints queda definido en
+[`kanban-policies.md`](../kanban-policies.md); no se completan conteos históricos estimados.
 
 ---
 
@@ -119,13 +131,17 @@ Product Backlog. No equivale al tiempo de ejecución de las tareas ni a Cycle Ti
 
 **Cycle Time:** no calculable con evidencia disponible. Falta el timestamp de inicio (*In Progress*)
 por issue; no se infiere a partir de horas reportadas, duración del Sprint o `updated_at`.
+Desde el siguiente Sprint, registrar la primera entrada a *In Progress* y el cierre final a *Done*
+en la plantilla de Cycle Time indicada en [`kanban-policies.md`](../kanban-policies.md).
 
 ---
 
 ## 6. Conclusión y Madurez Ágil del Equipo
 
-Con las actas y la vista Done de GitHub Projects se verifican los cierres de Sprint 1 (10/10 SP),
-Sprint 2 (9/9 SP), Sprint 3 (12/12 SP) y Sprint 4 (9/9 SP). También se registra el Burn up global
-que ofrece GitHub Projects y un proxy de Lead Time calculado con fechas de issues. El Burndown por
-Sprint, el CFD histórico y Cycle Time permanecen sin evidencia suficiente; no se presentan cifras
-de ejemplo como resultados.
+Con las actas y el gráfico de Story Points por iteración se verifican los cierres de Sprint 1
+(10/10 SP), Sprint 2 (9/9 SP), Sprint 3 (12/12 SP) y Sprint 4 (9/9 SP). También se registra el
+Burn up global que ofrece GitHub Projects y un proxy de Lead Time calculado con fechas de issues.
+El Burndown diario por Sprint, el CFD histórico y Cycle Time permanecen sin evidencia histórica
+suficiente; no se presentan cifras de ejemplo como resultados. El procedimiento y las plantillas
+para capturarlos a partir del próximo Sprint están documentados en
+[`kanban-policies.md`](../kanban-policies.md).

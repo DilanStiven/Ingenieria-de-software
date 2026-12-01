@@ -11,9 +11,9 @@
 | **Período / Docente** | 2-2026 / Paola Andrea Bedoya Toro |
 | **Equipo Scrum** | Grupo 5 |
 | **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu |
-| **Duración del Sprint** | 23/11/2026 – 25/11/2026 (Sprint 4 «Entrega y Reputación») |
-| **Fecha de la reunión de Planning** | 23/11/2026 |
-| **Reparto de historias y tareas** | 23/11/2026 |
+| **Duración del Sprint** | 21/11/2026 – 23/11/2026 (Sprint 4 «Entrega y Reputación») |
+| **Fecha de la reunión de Planning** | 20/11/2026 |
+| **Reparto de historias y tareas** | 20/11/2026 |
 | **Archivo** | `docs/sprints/sprint-4/planning.md` |
 | **Norma de calidad** | ISO/IEC 25010:2011 |
 
@@ -59,12 +59,13 @@ Al finalizar el Sprint 4 el sistema permitirá:
 | HU-15 | Visualización de Reputación Promedio del Productor | Could Have | 2 | No registrado | No registrado |
 | — | **Total** | | **9** | No registrado | 9 h estimadas (desglose parcial) |
 
-> **Consistencia del Backlog:** este plan usa la reestimación de HU-13 a 2 SP, que deja el Sprint
-> en 9 SP. El resumen del Backlog todavía refleja 3 SP para HU-13 y 10 SP para Sprint 4; además,
-> las prioridades de HU-13 y HU-15 difieren entre el resumen y las fichas detalladas. Esos datos
-> requieren reconciliación en el Backlog.
+> **Consistencia del Backlog:** al registrar este Planning, el resumen y las fichas del Backlog
+> aún reflejaban 3 SP para HU-13, 10 SP para Sprint 4 y prioridades distintas. El 30/11/2026 se
+> conciliaron las estimaciones y prioridades del Backlog con este Planning: HU-13 quedó en 2 SP,
+> Sprint 4 en 9 SP, y sus prioridades coinciden con el resumen aprobado. El equipo confirmó que
+> la preparación y el reparto ocurrieron el 20/11; el trabajo del Sprint se realizó del 21 al 23/11.
 
-### 2.3 Asignación de responsables (propuesta, 23/11/2026)
+### 2.3 Asignación de responsables (propuesta, 20/11/2026)
 
 | Integrante | Tareas | Horas |
 | --- | --- | --- |
@@ -159,7 +160,7 @@ El desglose de tareas y su responsable no quedaron registrados en el acta de Pla
 
 | Riesgo / Supuesto | Impacto | Mitigación |
 | --- | --- | --- |
-| Sprint muy corto (3 días: 23–25/11/2026) | Alto | Priorizar las historias seleccionadas; mantener PRs pequeños |
+| Sprint muy corto (3 días: 21–23/11/2026) | Alto | Priorizar las historias seleccionadas; mantener PRs pequeños |
 | Las tareas se estimaron en 30 min (1 h las pruebas) contando con GitHub Copilot | Medio | Revisar y entender el código antes de cada PR |
 | HU-13 requiere una orden marcada como «Entregada» | Alto | Verificar que el estado alcanzado en HU-08 satisface el criterio de elegibilidad de HU-13 |
 | HU-08 requiere notificar al comprador, pero el canal no quedó definido | Alto | Definir un canal de notificación y probar la recepción, no solo la publicación de un evento |
