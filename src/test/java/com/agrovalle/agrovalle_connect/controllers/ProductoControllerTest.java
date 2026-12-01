@@ -2,6 +2,7 @@ package com.agrovalle.agrovalle_connect.controllers;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -16,6 +17,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -119,6 +121,21 @@ class ProductoControllerTest {
                 .andExpect(jsonPath("$.error").value("Municipio no válido: Otro"));
 
         verify(productoService).filtrarCatalogo("Otro", null, null);
+    }
+
+    @Test
+    @DisplayName("Debe despublicar manualmente una cosecha propia")
+    void despublicarProductoPropio() throws Exception {
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(
+                        "3", null, java.util.List.of(
+                                new org.springframework.security.core.authority
+                                        .SimpleGrantedAuthority("ROLE_AGRICULTOR")));
+
+        mockMvc.perform(delete(URL + "/1").principal(authentication))
+                .andExpect(status().isNoContent());
+
+        verify(productoService).despublicar(1L, 3L);
     }
 
     private ProductoDTO crearProductoDto(

@@ -17,29 +17,28 @@ Documentar las métricas que pueden verificarse para los **Sprints 1 a 4**, dist
 
 ## 2. Velocidad del Equipo (Velocity)
 
-Solo se reportan compromisos y cierres respaldados por las actas de Planning y Review. El Sprint 2
-no tiene un compromiso aprobado y un cierre de puntos verificable; sus datos no se infieren del
-total estimado del tablero.
+Solo se reportan compromisos y cierres respaldados por el Planning, la Review o el tablero de
+GitHub Projects. Para Sprint 2, la captura del tablero verifica las historias HU-03, HU-06 y HU-07
+en Done con iteración Sprint 2.
 
 | Sprint | Story Points comprometidos | Story Points completados | Cumplimiento | Fuente / observación |
 |:---:|:---:|:---:|:---:|---|
 | **Sprint 1** | 10 SP | 10 SP | 100 % | La Review registra las tres historias como Done ([review](../sprints/sprint-1/review.md)). |
-| **Sprint 2** | No verificable | No verificable | N/D | El Planning presenta 9 SP como selección experimental, no como compromiso aprobado; la Review no registra cierre de velocidad ([planning](../sprints/sprint-2/planning.md), [review](../sprints/sprint-2/review.md)). |
+| **Sprint 2** | 9 SP | 9 SP | 100 % | La vista Done muestra HU-03 (2 SP), HU-06 (2 SP) y HU-07 (5 SP), todas con iteración Sprint 2 ([planning](../sprints/sprint-2/planning.md), [review](../sprints/sprint-2/review.md)). |
 | **Sprint 3** | 12 SP | 12 SP | 100 % | Planning y retrospectiva registran cinco historias, 12/12 SP ([planning](../sprints/sprint-3/planning.md), [retrospectiva](../sprints/sprint-3/retrospective.md)). |
 | **Sprint 4** | 9 SP | 9 SP | 100 % | Planning y Review registran cuatro historias, 9/9 SP ([planning](../sprints/sprint-4/planning.md), [review](../sprints/sprint-4/review.md)). |
 
 ![Velocity chart con los cierres verificables](velocity-sprint-corte3.svg)
 
-El promedio descriptivo de los tres cierres verificables (Sprints 1, 3 y 4) es **10,33 SP**.
-No representa tres sprints consecutivos ni reemplaza el dato pendiente del Sprint 2.
+El promedio descriptivo de los cuatro cierres verificables (Sprints 1, 2, 3 y 4) es **10,25 SP**.
 
 ### Conciliación con las cifras de la guía
 
 La guía presenta como ejemplos Sprint 1 = 10/8 SP, Sprint 2 = 14/12 SP y Sprint 3 = 16/16 SP,
 además de un burndown de 16 SP en 14 días, conteos de CFD y promedios de 4,2/1,8 días. Esos valores
 no coinciden con las actas del proyecto ni incluyen una fuente histórica verificable; por eso no se
-copian como mediciones reales. Los cierres respaldados aquí son Sprint 1 = 10/10, Sprint 3 = 12/12 y Sprint 4 = 9/9; el cierre
-del Sprint 2 sigue sin poder calcularse.
+copian como mediciones reales. Los cierres respaldados aquí son Sprint 1 = 10/10, Sprint 2 = 9/9,
+Sprint 3 = 12/12 y Sprint 4 = 9/9.
 
 ### Lectura de GitHub Projects Insights (29/11/2026)
 
@@ -80,7 +79,7 @@ Una línea ideal y una línea real de burndown no se pueden reconstruir de forma
 
 | Dato requerido | Estado |
 |---|---|
-| Línea base | Disponible por acta: 10 SP (S1), 12 SP (S3) y 9 SP (S4) |
+| Línea base | Disponible por acta/tablero: 10 SP (S1), 9 SP (S2), 12 SP (S3) y 9 SP (S4) |
 | Puntos restantes diarios por Sprint | No disponibles en la vista consultada |
 | Gráfico Burndown diario | Pendiente de una exportación histórica por Sprint con estimaciones y fechas |
 
@@ -125,7 +124,8 @@ por issue; no se infiere a partir de horas reportadas, duración del Sprint o `u
 
 ## 6. Conclusión y Madurez Ágil del Equipo
 
-Con las actas se verifican los cierres de Sprint 1 (10/10 SP), Sprint 3 (12/12 SP) y Sprint 4
-(9/9 SP). También se registra el Burn up global que ofrece GitHub Projects y un proxy de Lead Time
-calculado con fechas de issues. El cierre de Sprint 2, el Burndown por Sprint, el CFD histórico y
-Cycle Time permanecen sin evidencia suficiente; no se presentan cifras de ejemplo como resultados.
+Con las actas y la vista Done de GitHub Projects se verifican los cierres de Sprint 1 (10/10 SP),
+Sprint 2 (9/9 SP), Sprint 3 (12/12 SP) y Sprint 4 (9/9 SP). También se registra el Burn up global
+que ofrece GitHub Projects y un proxy de Lead Time calculado con fechas de issues. El Burndown por
+Sprint, el CFD histórico y Cycle Time permanecen sin evidencia suficiente; no se presentan cifras
+de ejemplo como resultados.

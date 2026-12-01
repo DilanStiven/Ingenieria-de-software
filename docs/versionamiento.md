@@ -12,7 +12,8 @@ fechas.
 | Sprint 1 | `v0.1.0` | `f84265b` — último commit de `main` previo al cierre registrado | Tag histórico |
 | Sprint 2 | `v0.2.0` | `a08544c` — cierre documental del Segundo Corte | Tag histórico |
 | Sprint 3 | `v0.3.0` | `7f300fb` — último commit de `main` antes del Sprint 4 | Tag histórico |
-| Entrega final | `v3.0.0-final` | Commit final aprobado en `main` | Pendiente de integrar, verificar y aprobar el incremento |
+| Sprint 4 | `v1.0.0` | Commit final de Sprint 4 en `main` | Pendiente de integrar, verificar y aprobar el incremento |
+| Entrega Tercer Corte | `v3.0.0-final` | Mismo commit final aprobado en `main` | Pendiente de crear después de cerrar el PR y validar CI/CD |
 
 La guía de entrega final exige el nombre exacto `v3.0.0-final`. No se crea ese tag mientras el
 incremento siga en una rama de trabajo o no haya pasado la revisión y los controles del repositorio;
