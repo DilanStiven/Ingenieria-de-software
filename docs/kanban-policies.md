@@ -73,12 +73,27 @@ $$\text{Cycle Time} = \frac{\text{Work in Progress (WIP)}}{\text{Throughput}}$$
 
 ## 5. Registro y lectura de métricas
 
-Para poder calcular estas métricas, el tablero debe conservar la fecha de creación de cada
-historia, la fecha de entrada a *In Progress*, la fecha de cumplimiento del DoD y, cuando
-corresponda, la fecha de despliegue. Reportar Lead Time y Cycle Time en días con el mismo
-calendario y periodo; reportar Throughput como elementos completados por semana o por Sprint,
-indicando si se cuentan historias, tareas o Story Points. No mezclar esas unidades en una sola
-tasa.
+### Registro obligatorio desde el siguiente Sprint
+
+El historial de los Sprints ya cerrados no se reconstruye a partir de los estados actuales. Desde
+el siguiente Sprint, mantener los estados de las tarjetas en GitHub Projects y usar estas plantillas:
+
+- [`daily-sprint-snapshot-template.csv`](metrics/daily-sprint-snapshot-template.csv): una fila
+  al cierre de cada día laborable, con el mismo alcance y hora de corte. `committed_sp` queda fijo
+  según el Planning; `remaining_sp` es la suma de los SP de historias no terminadas. Los cinco
+  conteos CFD son cantidad de tarjetas del Sprint por estado, no Story Points. Registrar cualquier
+  cambio de alcance en `scope_changes`, sin reescribir capturas anteriores.
+- [`cycle-time-template.csv`](metrics/cycle-time-template.csv): una fila por tarjeta; anotar la
+  primera entrada a *In Progress* y la transición final a *Done* en ISO 8601 con zona horaria
+  explícita (por ejemplo, `2026-11-30T14:30:00-05:00`). Si se reabre una tarjeta, documentarlo en
+  `reopen_notes` y registrar la fecha final de cierre.
+
+Usar exactamente las columnas de estado del tablero: *Product Backlog*, *Sprint Backlog (To Do)*,
+*In Progress (WIP: 3)*, *Code Review / Testing (WIP: 2)* y *Done*. Capturar el CFD en tarjetas
+contadas; no mezclarlo con SP. Para el Burndown, mantener la misma lista de historias estimadas
+durante el Sprint y registrar los cambios de alcance en vez de ajustar retroactivamente la línea
+base. Lead Time y Cycle Time se expresan en días con el mismo calendario y periodo; Throughput
+debe indicar si cuenta historias, tareas o Story Points.
 
 En cada Sprint, el equipo debe revisar el CFD de GitHub Projects, señalar las bandas que crecen
 o se contraen, y registrar el cuello de botella y la acción acordada en la Review o
