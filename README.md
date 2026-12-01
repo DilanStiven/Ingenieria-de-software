@@ -145,7 +145,9 @@ gitGraph
 ```
 
 El proyecto usa tags SemVer por Sprint; consulta la [política de versionamiento](docs/versionamiento.md).
-El tag `v3.0.0-final` se publicará sobre el incremento final después de su integración y aprobación en `main`.
+La primera versión estable del producto será `v1.0.0`. Para la entrega final
+universitaria también debe publicarse `v3.0.0-final` sobre el commit final aprobado
+en `main`, después del PR revisado y de CI/CD.
 
 ### Reglas de Gobernanza en Git
 1. **Protección de Ramas:** Nadie programa directamente sobre `main` ni `develop`. Prohibido el uso de `push --force`.
@@ -178,6 +180,7 @@ encontrar la versión canónica de cada entregable.
 | **Auth** | `POST` | `/api/v1/auth/register` | Público | Registro de agricultor y emisión de credencial. |
 | **Auth** | `POST` | `/api/v1/auth/login` | Público | Autenticación con BCrypt y emisión de token JWT. |
 | **Productos** | `POST` | `/api/v1/productos` | Bearer `AGRICULTOR` | Publicación de cosecha y validación de fecha. |
+| **Productos** | `DELETE` | `/api/v1/productos/{id}` | Bearer `AGRICULTOR` propietario | Despublicación manual mediante baja lógica (`INACTIVO`); no elimina registros ni se ejecuta automáticamente. |
 | **Productos** | `GET` | `/api/v1/productos` | Público | Catálogo con filtros por categoría y municipio. |
 | **Precios** | `GET` | `/api/v1/precios/promedio` | Público | Consulta de precio promedio aritmético regional (24h). |
 | **Contacto** | `POST` | `/api/v1/contacto/mensaje` | Autenticado | Intención de compra, pedido pendiente y notificación Observer. |

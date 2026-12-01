@@ -2,6 +2,7 @@ package com.agrovalle.agrovalle_connect.services;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -14,6 +15,8 @@ import com.agrovalle.agrovalle_connect.dtos.ProductoResponseDTO;
 import com.agrovalle.agrovalle_connect.events.ProductoPublicadoEvent;
 import com.agrovalle.agrovalle_connect.exceptions.FechaCosechaInvalidaException;
 import com.agrovalle.agrovalle_connect.exceptions.MunicipioNoValidoException;
+import com.agrovalle.agrovalle_connect.exceptions.OfertaNoDisponibleException;
+import com.agrovalle.agrovalle_connect.exceptions.PropietarioNoEncontradoException;
 import com.agrovalle.agrovalle_connect.models.Agricultor;
 import com.agrovalle.agrovalle_connect.models.Producto;
 import com.agrovalle.agrovalle_connect.repositories.AgricultorRepository;
@@ -90,6 +93,29 @@ public class ProductoService {
                 guardado.getCantidad()));
 
         return new ProductoResponseDTO(guardado.getId(), "Producto publicado exitosamente");
+    }
+
+    /**
+     * Despublica manualmente una cosecha del agricultor autenticado.
+     *
+     * @param productoId identificador del producto
+     * @param agricultorId identificador del propietario autenticado
+     */
+    @Transactional
+    public void despublicar(final Long productoId, final Long agricultorId) {
+        Producto producto = productoRepository.findById(productoId)
+                .orElseThrow(() -> new OfertaNoDisponibleException(productoId));
+
+        if (!ESTADO_ACTIVO.equals(producto.getEstado())) {
+            throw new OfertaNoDisponibleException(productoId);
+        }
+
+        if (!Objects.equals(producto.getAgricultor().getId(), agricultorId)) {
+            throw new PropietarioNoEncontradoException("producto", productoId);
+        }
+
+        producto.setEstado("INACTIVO");
+        productoRepository.save(producto);
     }
 
     /**

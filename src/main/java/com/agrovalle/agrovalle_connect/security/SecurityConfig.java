@@ -96,6 +96,8 @@ public class SecurityConfig {
                 .requestMatchers(AUTH_PATH).permitAll()
                 .requestMatchers(HttpMethod.POST, PRODUCTOS_PATH).hasRole("AGRICULTOR")
                 .requestMatchers(HttpMethod.GET, PRODUCTOS_PATH).permitAll()
+                .requestMatchers(HttpMethod.DELETE, PRODUCTOS_PATH + "/**")
+                    .hasRole("AGRICULTOR")
                 .requestMatchers(HttpMethod.GET, PRECIOS_PATH).permitAll()
                 .requestMatchers(HttpMethod.GET, REPUTACION_AGRICULTORES_PATH).permitAll()
                 .requestMatchers(HttpMethod.POST, CONTACTO_PATH).authenticated()
