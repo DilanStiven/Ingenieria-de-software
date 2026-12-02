@@ -1,9 +1,10 @@
 # Sprint 4 Review — AgroValle Connect
 
 > **Estado del documento:** la Review se realizó, según confirmación del equipo. Las secciones
-> iniciales conservan el corte técnico verificable en `develop` al 24/11/2026; la actualización
-> posterior registra el cierre técnico local. Falta incorporar la minuta, asistentes y
-> retroalimentación de la sesión.
+> iniciales conservan el corte técnico verificable en `develop` al 24/11/2026; la sección 9
+> registra el cierre técnico posterior integrado en `main`, y la sección 12 añade la ejecución
+> E2E en producción del 30/11/2026. No se localizó la minuta original ni evidencia de asistentes
+> o comentarios textuales de la sesión.
 
 | Campo | Valor |
 | --- | --- |
@@ -11,9 +12,9 @@
 | **Equipo Scrum** | Grupo 5 |
 | **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu |
 | **Sprint** | Sprint 4 (21/11/2026 – 23/11/2026) |
-| **Versión objetivo del incremento** | `v3.0.0-final` (tag pendiente de aprobación e integración en `main`) |
+| **Versión objetivo del incremento** | [`v3.0.0-final`](https://github.com/DilanStiven/Ingenieria-de-software/releases/tag/v3.0.0-final), publicada sobre `main` tras el PR #168 |
 | **Fecha de la Review** | 25/11/2026 (realizada, según confirmación del equipo) |
-| **Asistentes** | Pendiente de transcribir desde la minuta |
+| **Asistentes** | No verificables: minuta no localizada |
 | **Archivo** | `docs/sprints/sprint-4/review.md` |
 
 ---
@@ -155,11 +156,20 @@ ajuste registrado en PR #152, no el número de versión del borrador.
 Las dos primeras brechas se cerraron técnicamente después de este corte; ver la actualización de
 la sección 9. La validación en PostgreSQL real continúa pendiente.
 
-## 7. Retroalimentación recibida
+## 7. Retroalimentación y observaciones documentadas
 
-| Origen | Comentario | Acción derivada |
+No se localizó la minuta ni un registro verificable de comentarios textuales de la docente
+(Product Owner) durante la Review del 25/11/2026. Por tanto, no se atribuyen frases ni decisiones
+a la docente o a asistentes. Como síntesis técnica de la evidencia disponible al corte:
+
+| Fuente | Observación verificable | Seguimiento |
 | --- | --- | --- |
-| Docente (Product Owner) | Pendiente | Pendiente |
+| Revisión del flujo HU-08/HU-13 al 24/11 | No estaba demostrada la transición de `EN_DESTINO` a `ENTREGADA`; las pruebas de reseña preparaban directamente el estado final. | La transición se implementó posteriormente; ver sección 9. |
+| Revisión de notificaciones al 24/11 | El listener registraba un log y no se verificó una notificación persistida y consultable por el comprador. | La notificación persistida y la bandeja autenticada se implementaron posteriormente; ver sección 9. |
+| Validación de datos | La suite automatizada documentada usa H2; no es una suite de integración de migraciones contra PostgreSQL real. | El flujo E2E comercial sí se ejecutó después en producción y confirmó persistencia para las operaciones probadas; ver sección 12. |
+
+Esta tabla resume hallazgos de ingeniería documentados y no representa una transcripción ni
+retroalimentación textual del Product Owner.
 
 ## 8. Actualización del Product Backlog
 
@@ -186,7 +196,8 @@ La primera suite limpia detectó expectativas V21 desactualizadas en dos pruebas
 actualizaron para esperar V22 y verificar la columna `comprador_id`. La nueva ejecución limpia
 terminó con BUILD SUCCESS: 171 pruebas, 0 fallos, 0 errores y 1 omitida; Flyway aplicó las 22
 migraciones y Checkstyle reportó 0 violaciones. JaCoCo registró 90% en instrucciones y 72% en
-ramas. No se ha acreditado una ejecución contra PostgreSQL real.
+ramas. La suite automatizada se ejecutó con H2; la ejecución E2E posterior en producción se
+documenta en la sección 12.
 
 ## 10. Enlaces
 
@@ -206,3 +217,23 @@ local que ejecutó Maven fue JDK 21. Resultado: BUILD SUCCESS; 172 pruebas, 0 fa
 0 omitidas; JaCoCo
 92,07% en instrucciones y 73,85% en ramas; Checkstyle, 0 violaciones. Esta validación local no
 representa un despliegue ni una prueba contra la base de datos productiva.
+
+## 12. Validación E2E posterior en producción — 30/11/2026
+
+Se ejecutó un recorrido comercial con datos de prueba en el servicio productivo. El resultado
+registrado fue:
+
+| Paso | Resultado |
+| --- | --- |
+| Registro y autenticación | Usuario de demostración registrado y login JWT exitoso. |
+| Publicación y búsqueda | Se publicó «Tomate Demo E2E» en Palmira; el filtro por Palmira/Hortalizas encontró 1 producto. |
+| Observer y pedido | Se creó el mensaje de contacto y el pedido asociado. |
+| Pago | Pago aprobado por COP 8.000 y orden de compra creada. |
+| Consulta de precios | Promedio devuelto de COP 3.200/kg, calculado con 1 transacción. |
+| Persistencia | Se confirmó que las operaciones probadas persistieron en el entorno productivo con PostgreSQL. |
+
+Esta ejecución verifica el recorrido **registro → login → publicación → filtro → contacto/pedido →
+pago → consulta de precios**. No cubre la transición logística `EN_DESTINO` → `ENTREGADA`, la
+notificación de llegada al comprador ni el registro posterior de calificaciones. El registro de
+la ejecución indicó que los datos de demostración permanecieron en producción, pues en ese
+momento no había una operación de limpieza para todas las entidades creadas.

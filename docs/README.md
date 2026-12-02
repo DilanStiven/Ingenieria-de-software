@@ -35,6 +35,7 @@ Esta carpeta centraliza todos los artefactos de ingeniería de software, especif
 | **Versionamiento** | [`versionamiento.md`](versionamiento.md) | **Versiones de lanzamiento:** hitos SemVer por Sprint, tags históricos y regla para publicar la primera versión estable. |
 | **Informes Ejecutivos** | [`resumen-ejecutivo-sprint-2.md`](resumen-ejecutivo-sprint-2.md) | **Resumen Ejecutivo Sprint 2:** Informe de avance técnico verificable al cierre del Segundo Corte. |
 | **Informes Ejecutivos** | [`resumen-ejecutivo-sprint-3.md`](resumen-ejecutivo-sprint-3.md) | **Resumen Ejecutivo Sprint 3:** Consolidado final del Tercer Corte, métricas de calidad y preparación para sustentación. |
+| **Informes de Entrega** | [`informe-entrega-final.md`](informe-entrega-final.md) | **Informe de Entrega Final:** Producto, arquitectura, evidencias de calidad y despliegue, artefactos entregados y limitaciones documentadas. |
 
 ---
 

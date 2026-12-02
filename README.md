@@ -144,10 +144,9 @@ gitGraph
     merge develop
 ```
 
-El proyecto usa tags SemVer por Sprint; consulta la [política de versionamiento](docs/versionamiento.md).
-La primera versión estable del producto será `v1.0.0`. Para la entrega final
-universitaria también debe publicarse `v3.0.0-final` sobre el commit final aprobado
-en `main`, después del PR revisado y de CI/CD.
+El proyecto usa tags SemVer para identificar hitos; consulta la [política de versionamiento](docs/versionamiento.md).
+La guía del Tercer Corte exige la release universitaria `v3.0.0-final`, publicada sobre el commit
+aprobado en `main` después del PR y de CI/CD. La guía no exige tags adicionales `v1.0.0` ni `v2.0.0`.
 
 ### Reglas de Gobernanza en Git
 1. **Protección de Ramas:** Nadie programa directamente sobre `main` ni `develop`. Prohibido el uso de `push --force`.

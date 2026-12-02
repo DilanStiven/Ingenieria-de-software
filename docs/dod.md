@@ -78,12 +78,12 @@ La siguiente lista de verificación categoriza los requisitos del DoD alineados 
 - [x] **Automatización Pre-Commit (Husky):** Hook local que valida Checkstyle y pruebas antes de permitir cualquier commit.
 - [ ] **Trazabilidad de Requerimientos y Diseño:**
   - Requerimientos formalizados bajo ISO/IEC/IEEE 29148:2018 y Backlog BDD en `docs/requirements/`.
-  - Diagramas UML en `docs/diseno/architecture/diagramas-uml.md`. La guía usa HU-12/HU-13 para escenarios distintos a los del Backlog aprobado; HU-08, HU-13, HU-14 y HU-15 ya se implementaron según el Backlog. La demostración end-to-end en producción todavía requiere evidencia.
+  - Diagramas UML en `docs/diseno/architecture/diagramas-uml.md`. La guía usa HU-12/HU-13 para escenarios distintos a los del Backlog aprobado; HU-08, HU-13, HU-14 y HU-15 ya se implementaron según el Backlog. El 30/11/2026 se ejecutó en producción un flujo E2E comercial desde el registro hasta pago y consulta de precios, con persistencia verificada; no cubrió el flujo logístico de entrega ni las calificaciones de HU-13/HU-14.
   - Decisiones de arquitectura en `docs/diseno/architecture-decisions/ADR-001-despliegue-staging-paas.md` y `ADR-002-estrategia-despliegue-produccion.md`.
   - [x] Publicar la velocidad verificable y un proxy de Lead Time con fuente y método en `docs/metrics/sprint-metrics-corte3.md`. El gráfico [Velocidad por Sprint (SP)](https://github.com/users/DilanStiven/projects/2/insights/4) confirma 10/9/12/9 SP; sus estimaciones y fechas de Sprint quedaron conciliadas con los Planning.
   - [ ] Completar para los Sprints ya cerrados las métricas que requieren historial: Burndown diario por Sprint, CFD con conteos diarios por estado y Cycle Time desde In Progress hasta Done. No hay fuente histórica verificable para reconstruirlas; la captura para próximos Sprints está definida en [`kanban-policies.md`](kanban-policies.md) con plantillas en `docs/metrics/`.
 - [x] **Release de entrega final:** El tag `v3.0.0-final` y la GitHub Release se publicaron sobre el commit `b222687` de `main`, después del PR #168 y de CI/CD ([PR #168](https://github.com/DilanStiven/Ingenieria-de-software/pull/168), [Release](https://github.com/DilanStiven/Ingenieria-de-software/releases/tag/v3.0.0-final)).
-- [ ] **Tag interno de Sprint 4:** Publicar `v1.0.0` sobre el incremento estable aprobado de Sprint 4, según el versionamiento interno del proyecto. La guía oficial de entrega final exige `v3.0.0-final`; confirmar si también se requiere `v1.0.0` para esta entrega. Los tags retrospectivos `v0.1.0`, `v0.2.0` y `v0.3.0` identifican hitos anteriores; la política está en [`versionamiento.md`](versionamiento.md).
+- La guía de entrega del Tercer Corte exige `v3.0.0-final`, ya publicado. No solicita tags adicionales `v1.0.0` ni `v2.0.0`; los hitos históricos `v0.1.0`, `v0.2.0` y `v0.3.0` se describen en [`versionamiento.md`](versionamiento.md).
 
 ---
 
