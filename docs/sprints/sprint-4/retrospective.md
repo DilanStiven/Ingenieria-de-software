@@ -9,7 +9,7 @@
 | **Proyecto** | AgroValle Connect |
 | **Equipo Scrum** | Grupo 5 |
 | **Integrantes** | Carlos Andres Rosales Lara, Kevin Estiven Lucumi Polo, Dilan Stiven Castillo Valencia, Santiago Edilmo Hurtado Cuenu |
-| **Sprint** | Sprint 4 (23/11/2026 – 25/11/2026) |
+| **Sprint** | Sprint 4 (21/11/2026 – 23/11/2026) |
 | **Fecha de la Retrospectiva** | 25/11/2026 (realizada, según confirmación del equipo) |
 | **Técnica utilizada** | Start / Stop / Continue |
 | **Archivo** | `docs/sprints/sprint-4/retrospective.md` |

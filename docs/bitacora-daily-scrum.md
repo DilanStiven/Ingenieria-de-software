@@ -367,7 +367,7 @@ asignar una ruta en HU-07; podría acordarse en HU-08 u otra historia.
 
 ## 14. Sprint 4 — Daily #1 (Lunes 23/11/2026)
 
-* **Sprint:** 4 (23/11/2026–25/11/2026).
+* **Sprint:** 4 (21/11/2026–23/11/2026).
 * **Hora / Duración:** Hora no informada / 30 minutos, según lo reportado por Dilan.
 * **Asistentes confirmados:** Carlos Andres Rosales, Kevin Estiven Lucumi y Dilan Stiven Castillo.
 * **Canal:** No informado.

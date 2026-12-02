@@ -6,7 +6,7 @@ Estimación realizada mediante **Planning Poker** (escala de Fibonacci: 1, 2, 3,
 | HU-02 | Publicación de Productos | M | 5 |
 | HU-03 | Visualización de Precios Regionales | S | 2 |
 | HU-04 | Filtro de Categorías y Municipios | M | 2 |
-| HU-05 | Contacto Directo / Intención y Compra | M | 2 |
+| HU-05 | Contacto Directo / Intención y Compra | S | 3 |
 | HU-06 | Registro de Vehículos de Carga | M | 2 |
 | HU-07 | Programación y Asignación de Ruta | M | 5 |
 | HU-08 | Actualización de Estado de Entrega (Checkpoints) | S | 3 |
@@ -14,23 +14,23 @@ Estimación realizada mediante **Planning Poker** (escala de Fibonacci: 1, 2, 3,
 | HU-10 | Generación de Comprobante de Pago y Factura | S | 2 |
 | HU-11 | Visualización de Saldo (Billetera del Agricultor) | M | 2 |
 | HU-12 | Notificación de Pago Rechazado | C | 2 |
-| HU-13 | Calificación del Producto y del Agricultor | S | 3 |
+| HU-13 | Calificación del Producto y del Agricultor | S | 2 |
 | HU-14 | Calificación del Servicio de Transporte | S | 2 |
 | HU-15 | Visualización de Reputación Promedio del Productor | C | 2 |
 
 **Total estimado: 40 Story Points**
 
-**Reestimación acordada por el equipo (12/11/2026):** HU-09 = 3 SP, HU-10 = 2 SP,
-HU-11 = 2 SP y HU-13 = 2 SP. El alcance funcional de estas historias no se modifica con
-esta actualización de puntos. El equipo reportó como selección para Sprint 3 HU-05, HU-08
-HU-09 y HU-10 (10 SP en total); la selección de Sprint 4 queda sujeta a su Planning.
+**Estimaciones conciliadas con los Planning de Sprint 3 y 4:** HU-05 = 3 SP, HU-09 = 3 SP,
+HU-10 = 2 SP, HU-11 = 2 SP, HU-12 = 2 SP y HU-13 = 2 SP. El alcance funcional no cambia.
+Sprint 3 seleccionó HU-05, HU-09, HU-10, HU-11 y HU-12 (12 SP); Sprint 4 seleccionó HU-08,
+HU-13, HU-14 y HU-15 (9 SP).
 
 | Sprints | Nombres | Historias  | costo |
 |----|----|:---:|:---:|
 | 1 | Cimientos del Marketplace | HU-01, HU-02, HU-04  | 10 |
 | 2 | Mercado y Logística Base | HU-03, HU-06, HU-07 | 9 |
-| 3 | Pedido y Pago | HU-05, HU-09, HU-10, HU-11, HU-12 | 11 |
-| 4 | Entrega y Reputación | HU-08, HU-13, HU-14, HU-15, | 10 |
+| 3 | Pedido y Pago | HU-05, HU-09, HU-10, HU-11, HU-12 | 12 |
+| 4 | Entrega y Reputación | HU-08, HU-13, HU-14, HU-15 | 9 |
 
 ---
 
@@ -144,7 +144,7 @@ Then el sistema muestra un mensaje de "Pago Rechazado" y mantiene el carrito act
 
 ### HU-13: Calificación del Producto y del Agricultor
 **Historia:** Como comerciante, quiero calificar de 1 a 5 estrellas la calidad de la cosecha y dejar un comentario, para evaluar al agricultor que me vendió.
-**Priorización:** Must Have — **Estimación:** 3 SP
+**Priorización:** Should Have — **Estimación:** 2 SP
 ```gherkin
 Given que una orden de compra fue marcada como "Entregada"
 When el comerciante asigna 5 estrellas y escribe "Excelente tomate"
@@ -162,7 +162,7 @@ Then el sistema asocia esta métrica de desempeño al conductor que realizó el 
 
 ### HU-15: Visualización de Reputación Promedio del Productor
 **Historia:** Como comerciante, quiero ver la calificación promedio de un agricultor antes de comprarle, para sentir confianza en la calidad de los productos que voy a adquirir.
-**Priorización:** Must Have — **Estimación:** 2 SP
+**Priorización:** Could Have — **Estimación:** 2 SP
 ```gherkin
 Given que un agricultor tiene 10 ventas calificadas previamente
 When un comprador visita el perfil del agricultor o ve su lote en el catálogo
