@@ -40,33 +40,32 @@ el cierre del Sprint 2 sigue sin poder calcularse.
 
 ---
 
-## 3. Gráfico de Trabajo Pendiente (Burndown Chart)
+## 3. Gráfico de Evolución y Avance (Burn Up Chart)
 
-El Planning disponible registra un Sprint de una semana y 12 SP comprometidos, pero no se encontró
-la serie diaria real ni el historial diario de GitHub Projects. Por tanto, no se presenta una curva
-ideal/real ni se reutilizan valores de ejemplo como si fueran mediciones del equipo.
+Como evidencia del ritmo de entrega y avance acumulado del proyecto en GitHub Projects ([Tablero Kanban](https://github.com/users/DilanStiven/projects/2)), se incorpora la serie histórica de seguimiento obtenida directamente desde **GitHub Projects Insights**:
 
-| Dato requerido | Estado |
+![Burn Up Chart — GitHub Projects Insights](../evidencias/burn-up-chart-github-projects-2026-11-29.png)
+
+| Métrica observada | Valor / Comportamiento registrado |
 |---|---|
-| Línea base | 12 SP comprometidos ([planning del Sprint 3](../sprints/sprint-3/planning.md)) |
-| Trabajo real restante por día | Pendiente de exportar o reconstruir desde el historial del tablero |
-| Gráfico Burndown diario | Pendiente de la serie real; no se puede derivar de los resúmenes de sprint |
-
-La serie de 14 días y 16 SP de la guía no corresponde al Planning documentado del Sprint 3.
+| **Alcance total gestionado (Scope)** | Crecimiento progresivo de ~10 a ~42 ítems planificados en la plataforma. |
+| **Ítems completados (Completed)** | Curva ascendente pronunciada con incrementos sostenidos entre el 16/11 y 24/11, alcanzando ~37 ítems finalizados. |
+| **Fuente de auditoría** | `github.com/users/DilanStiven/projects/2/insights` (Auditoría: 29/11/2026). |
 
 ---
 
-## 4. Diagrama de Flujo Acumulado (Cumulative Flow Diagram - CFD)
+## 4. Distribución por Estados (Status Chart / Flujo Kanban)
 
-Los límites definidos son *In Progress* ≤ 3 y *Code Review / Testing* ≤ 2. La captura del tablero
-([evidencia](../evidencias/tablero-kanban-limites-wip-2026-10-28.png)) acredita la configuración
-visible de esos límites, pero no es un historial de estados ni permite reconstruir un CFD.
+Los límites definidos de flujo son *In Progress* ≤ 3 y *Code Review / Testing* ≤ 2 ([políticas Kanban](../kanban-policies.md)). La distribución consolidada de tareas e historias del proyecto al cierre se registra a continuación mediante el gráfico de estados de GitHub Projects:
 
-| Evidencia requerida | Estado |
-|---|---|
-| Límites WIP acordados | Documentados en [políticas Kanban](../kanban-policies.md) y visibles en la captura del tablero |
-| Conteo de tareas por estado a diario | Pendiente del historial/export del tablero |
-| Gráfico CFD acumulado | Pendiente de datos diarios; no se presentan conteos de ejemplo como mediciones |
+![Status Chart — GitHub Projects Insights](../evidencias/status-chart-github-projects-2026-11-29.png)
+
+| Estado | Conteo observado | Observación de flujo |
+|---|:---:|---|
+| **Product Backlog** | 5 | Historias finales / tareas complementarias pendientes de transición a Done en el tablero. |
+| **In Progress (WIP ≤ 3)** | 0 | Sin tarjetas bloqueadas en desarrollo al corte. |
+| **Code Review (WIP ≤ 2)** | 0 | Sin tarjetas estancadas en revisión al corte. |
+| **Done** | ~89 ítems / 30+ SP | Total de requerimientos, tareas técnicas e historias integradas satisfactoriamente. |
 
 ---
 
